@@ -13,6 +13,8 @@ Held tells one story: a capsule sealed on December 26, 2026 and opened on
 January 1, 2032. The release date check is plain code, not a model, so the
 agent cannot be talked past a date.
 
+![Held landing page](assets/screenshots/landing.png)
+
 ## Hack-mas 2026 tracks
 
 Hack-mas runs from December 26, 2026 to January 1, 2027. Every entry must be a
@@ -87,12 +89,16 @@ key to leak.
   open, edit, cancel, export, tick, list, and demo. Full command list in
   `agent/README.md`.
 
+![Interactive capsule demo on the landing page](assets/screenshots/landing-demo.png)
+
+![Owner dashboard](assets/screenshots/dashboard.png)
+
 ## Proof
 
 | Claim | Evidence |
 | - | - |
 | Live on a Sprite | https://held-cajky.sprites.app serves the landing page from Sprite `held` |
-| Capsules release through real services | The owner dashboard overview on December 31, 2026 showed 4 released capsules, 2 capsules held until 2032 (one settle capsule with a Box proof file), and 1 cancelled capsule. The owner inbox received the released letter |
+| Capsules release through real services | The owner dashboard on December 31, 2026 showed 3 released capsules, 2 capsules held until 2032 (one settle capsule with a Box proof file), and 1 cancelled capsule. The owner inbox received the released letter |
 | Release check runs on schedule | Sprite log line: `Tick 2026-12-31T10:35:02.857Z: 1 released, 2 waiting, 0 failed.` |
 | Tests pass | `cd agent && node --test`: 121 tests, 121 pass, 0 fail (ran December 31, 2026) |
 | Offline demo works | `cd agent && node bin/held.js demo`: seal, early refusal, and release on a fixed clock with no network |
@@ -130,6 +136,9 @@ No npm install is needed. The agent needs Node.js 22 or later.
 - `assets/hero-scene.svg`: hero illustration (hand-drawn ink style).
 - `assets/mode-*.svg`: art for the three modes.
 - `assets/favicon.svg`: site icon.
+- `assets/screenshots/`: README screenshots of the landing page, capsule demo,
+  and owner dashboard, captured from the live Sprite on December 31, 2026. The
+  owner email is blurred.
 - `agent/`: the Node.js agent, web server, and tests. See `agent/README.md` for
   the file map, environment variables, and Sprite setup commands.
 
