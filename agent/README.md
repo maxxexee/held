@@ -148,7 +148,7 @@ no owner access.
 fly sprites file push -s held -r ./agent /home/sprite/held-agent
 fly sprites file push -s held -r -p ./index.html ./styles.css ./main.js \
   ./dashboard.html ./dashboard.css ./dashboard.js ./dashboard-view.js \
-  ./dashboard-memory.js ./assets /home/sprite/site/
+  ./dashboard-memory.js ./demo.html ./demo.css ./demo.js ./assets /home/sprite/site/
 # /home/sprite/held.env holds the HELD_* variables (mode 0600), including
 # HELD_DASHBOARD_PASSWORD, HELD_SESSION_SECRET, HELD_SITE_DIR, HELD_PORT.
 # /home/sprite/held-data holds capsules.json, tick.log, and tick-status.json (mode 0700).

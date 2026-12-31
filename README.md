@@ -151,9 +151,11 @@ No npm install is needed. The agent needs Node.js 22 or later.
 
 - The owner dashboard is password-only. There is no public sign-up for it.
   Judges use the public `/demo` sandbox instead. It keeps separate in-memory
-  sample data, resets after 2 hours or a server restart, and limits optional
-  demo emails to 3 per hour per visitor.
+  sample data, resets after 2 hours or a server restart, allows 5 capsules per
+  visitor, and limits optional demo emails to 3 per hour per visitor.
 - Demo memory search uses seeded records. The owner dashboard uses Pinecone.
+- Settle checks that the proof file is present in Box. It confirms the file is
+  there, not that the promised event happened.
 - Release is not instant. The cron runs every 5 minutes when the Sprite sleeps.
   The 10-second timer runs only while the web server is awake.
 - Memory answers come only from stored records through Pinecone search. There
