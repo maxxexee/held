@@ -35,25 +35,25 @@ export function seedCapsules() {
   return [
     seedCapsule({
       id: "demo_dear_me", mode: MODE_SEND_LATER, to: "sample owner inbox", subject: "Dear me,",
-      body: "We survived 2026. Not perfectly, but we survived. This sample letter already released on the date.",
+      body: "We survived 2026. This sample letter released on its date.",
       rule: sendLaterRule("2026-12-31T10:34:50Z"), status: STATUS_RELEASED,
       createdAt: "2026-12-31T10:25:15.000Z", releasedAt: "2026-12-31T10:35:02.000Z",
     }),
     seedCapsule({
       id: "demo_draft", mode: MODE_SEND_LATER, to: "sample owner inbox",
-      subject: "Draft for future me", body: "A note cancelled before the date. It was never sent.",
+      subject: "Draft for future me", body: "Cancelled before its date. Never sent.",
       rule: sendLaterRule("2032-01-01T00:00:00Z"), status: STATUS_CANCELLED,
       createdAt: "2026-12-27T09:10:00.000Z",
     }),
     seedCapsule({
       id: "demo_open_2032", mode: MODE_SEND_LATER, to: "sample owner inbox",
       subject: "Open in 2032",
-      body: "A letter for the long wait. Ask for it early and the date check says no.",
+      body: "A letter for the long wait. Try to open it early.",
       rule: sendLaterRule("2032-01-01T00:00:00Z"), status: STATUS_HELD,
     }),
     seedCapsule({
       id: "demo_lake_bet", mode: MODE_SETTLE, to: "sample owner inbox", subject: "The lake bet",
-      body: "When the date arrives, Held checks that the proof file is still in Box, then settles the bet.",
+      body: "Held checks that the proof file is in Box, then settles the bet.",
       boxFileIds: ["demo_proof_lake"],
       rule: settleRule("2032-01-01T00:00:00Z", "demo_proof_lake", "lake-photo.jpg"),
       status: STATUS_HELD, createdAt: "2026-12-26T13:30:00.000Z",
@@ -80,8 +80,7 @@ export function seedHistory() {
       at: "2026-12-30T09:15:00.000Z",
       kind: "failed",
       subject: "Sample failure",
-      detail:
-        "A connected service did not answer. The capsule stayed held and the next check tried again.",
+      detail: "A service did not answer. The capsule stayed held and the next check retried.",
     },
     {
       id: "hist_cancelled",

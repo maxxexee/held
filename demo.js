@@ -53,17 +53,16 @@ async function api(path, options = {}) {
   return data;
 }
 
-function formatMoment(iso) {
+const MOMENT_FORMAT = {
+  month: "short", day: "numeric", year: "numeric",
+  hour: "numeric", minute: "2-digit", second: "2-digit",
+};
+const SHORT_MOMENT_FORMAT = { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" };
+
+function formatMoment(iso, format = MOMENT_FORMAT) {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-    second: "2-digit",
-  });
+  return date.toLocaleString("en-US", format);
 }
 
 function formatDay(iso) {
@@ -108,7 +107,8 @@ function capsuleCard(capsule) {
   );
   item.append(top, element("h3", "dash-capsule-title", capsule.subject));
   const opens = openingLabel(capsule);
-  const parts = [opens ? `Opens on ${opens}` : "No date", `to ${capsule.to}`];
+  const target = capsule.to === "sample owner inbox" ? "sample inbox" : capsule.to;
+  const parts = [opens ? `Opens ${opens}` : "No date", `to ${target}`];
   if (capsule.needsProof) parts.push("needs its proof in Box");
   if (capsule.fileCount > 0) parts.push(`${capsule.fileCount} file in Box`);
   item.append(element("p", "dash-capsule-meta", parts.join(" \u00b7 ")));
@@ -159,7 +159,7 @@ function renderHistory(history) {
     head.append(
       element("span", "demo-history-kind", event.kind === "failed" ? "failed" : event.kind),
       element("strong", "", event.subject),
-      element("span", "demo-history-at", formatMoment(event.at)),
+      element("span", "demo-history-at", formatMoment(event.at, SHORT_MOMENT_FORMAT)),
     );
     item.append(head, element("span", "", event.detail));
     fragment.append(item);
@@ -178,7 +178,7 @@ function renderMemories(memories) {
 }
 
 function renderState(state) {
-  els.lastTick.textContent = state.lastTick;
+  els.lastTick.textContent = state.lastTick.replace(/^Tick \S+: /, "Last check: ");
   els.now.textContent = formatDay(state.now);
   els.statHeld.textContent = String(state.counts.held ?? 0);
   els.statReleased.textContent = String(state.counts.released ?? 0);
@@ -265,8 +265,7 @@ async function handleAsk(event) {
     const sources = document.createDocumentFragment();
     for (const match of data.matches ?? []) {
       const item = element("li", "dash-source");
-      const score = typeof match.score === "number" ? ` (${match.score.toFixed(3)})` : "";
-      item.append(element("span", "dash-source-text", `${match.title ?? match.id}${score}`));
+      item.append(element("span", "dash-source-text", match.title ?? match.id));
       sources.append(item);
     }
     els.answerSources.replaceChildren(sources);

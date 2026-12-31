@@ -40,7 +40,7 @@
   <main id="demo-main" class="dash-main">
     <div class="dash-app dash-container">
       <p class="demo-notice" role="note">
-        <strong>Judge demo.</strong> Sample data only. Actions here run in your own sandbox and never touch the owner dashboard or real capsules. Add your email only if you want the demo letter delivered to you.
+        <strong>Judge demo.</strong> Sample data only. Actions change only your sandbox, never real capsules.
       </p>
 
       <section class="dash-hero demo-hero" aria-labelledby="demo-heading">
@@ -51,12 +51,6 @@
         </div>
         <p class="dash-now" id="demo-now"></p>
       </section>
-
-      <ol class="demo-steps" aria-label="Demo steps">
-        <li><strong>1. Try to open early.</strong><span>Ask for a capsule held until 2032. Plain code says no.</span></li>
-        <li><strong>2. Ask a memory.</strong><span>Search seeded notes like Grandma soup.</span></li>
-        <li><strong>3. Write a capsule.</strong><span>Open it now or in one minute. Add an email to receive it.</span></li>
-      </ol>
 
       <section class="dash-stats" aria-label="Demo summary">
         <article class="dash-stat dash-stat-held">
@@ -82,17 +76,26 @@
       </section>
 
       <div class="dash-grid">
-        <section class="dash-panel dash-capsules" aria-labelledby="demo-capsules-heading">
-          <div class="dash-panel-head">
-            <div>
-              <p class="eyebrow">Capsules</p>
-              <h2 id="demo-capsules-heading">Letters and promises</h2>
+        <div class="demo-col">
+          <section class="dash-panel dash-capsules" aria-labelledby="demo-capsules-heading">
+            <div class="dash-panel-head">
+              <div>
+                <p class="eyebrow">Capsules</p>
+                <h2 id="demo-capsules-heading">Letters and promises</h2>
+              </div>
+              <span class="demo-chip">Sample + yours</span>
             </div>
-            <span class="demo-chip">Sample + yours</span>
-          </div>
-          <p class="dash-banner" id="demo-result" role="status" hidden></p>
-          <ul class="dash-capsule-list" id="demo-capsule-list"></ul>
-        </section>
+            <p class="dash-banner" id="demo-result" role="status" hidden></p>
+            <ul class="dash-capsule-list" id="demo-capsule-list"></ul>
+          </section>
+
+          <section class="dash-panel" aria-labelledby="demo-history-heading">
+            <p class="eyebrow">Release history</p>
+            <h2 id="demo-history-heading">Checks and failures</h2>
+            <ul class="demo-history" id="demo-history"></ul>
+            <p class="dash-fine">Sample history. A failed send stays held and the next check retries.</p>
+          </section>
+        </div>
 
         <div class="dash-side">
           <section class="dash-panel dash-ask" aria-labelledby="demo-ask-heading">
@@ -112,21 +115,24 @@
               <p class="dash-answer-text" id="demo-answer-text"></p>
               <ul class="dash-sources" id="demo-answer-sources"></ul>
             </div>
-            <p class="dash-fine">Sample search runs on the seeded records shown below. The live dashboard uses Pinecone.</p>
-            <ul class="demo-memory-list" id="demo-memory-list"></ul>
+            <p class="dash-fine">Seeded search. The live dashboard uses Pinecone.</p>
+            <details class="demo-seeds">
+              <summary>Show seeded records</summary>
+              <ul class="demo-memory-list" id="demo-memory-list"></ul>
+            </details>
           </section>
 
           <section class="dash-panel" aria-labelledby="demo-create-heading">
-            <p class="eyebrow">Write a demo capsule</p>
-            <h2 id="demo-create-heading">Seal it. Then test the lock.</h2>
+            <p class="eyebrow">Try a capsule</p>
+            <h2 id="demo-create-heading">Write a demo capsule</h2>
             <form class="dash-form" id="demo-create-form">
               <label class="dash-label" for="demo-subject">Subject</label>
               <input class="dash-input" id="demo-subject" name="subject" type="text" maxlength="120" value="Dear me," required>
               <label class="dash-label" for="demo-body">Letter</label>
-              <textarea class="dash-input dash-textarea" id="demo-body" name="body" rows="4" maxlength="2000" placeholder="We survived 2026. Write a short note to test delivery." required></textarea>
+              <textarea class="dash-input dash-textarea" id="demo-body" name="body" rows="3" maxlength="2000" placeholder="We survived 2026. Write a short note to test delivery." required></textarea>
               <label class="dash-label" for="demo-email">Email me a copy (optional)</label>
               <input class="dash-input" id="demo-email" name="email" type="email" maxlength="254" placeholder="you@example.com" autocomplete="email">
-              <p class="dash-hint">Leave it blank to open the capsule in the demo inbox only. The address is used for this letter and never shown in the demo.</p>
+              <p class="dash-hint">Blank opens in the demo inbox only. The address is used once and never shown.</p>
               <fieldset class="demo-when">
                 <legend class="dash-label">When does it open?</legend>
                 <label class="demo-radio">
@@ -135,20 +141,13 @@
                 </label>
                 <label class="demo-radio">
                   <input type="radio" name="when" value="minute">
-                  <span><strong>Open in 1 minute</strong><small>Try to open it early while it waits. Keep this page open.</small></span>
+                  <span><strong>Open in 1 minute</strong><small>Try early while it waits.</small></span>
                 </label>
               </fieldset>
               <p class="dash-error" id="demo-create-error" role="alert"></p>
               <p class="dash-status" id="demo-create-status" role="status"></p>
               <button class="btn btn-orange" id="demo-create-submit" type="submit">Seal demo capsule</button>
             </form>
-          </section>
-
-          <section class="dash-panel" aria-labelledby="demo-history-heading">
-            <p class="eyebrow">Release history</p>
-            <h2 id="demo-history-heading">Checks and failures</h2>
-            <ul class="demo-history" id="demo-history"></ul>
-            <p class="dash-fine">Sample history. If a real send fails, the capsule stays held and the next check tries again.</p>
           </section>
         </div>
       </div>
@@ -157,7 +156,7 @@
 
   <footer class="dash-footer">
     <div class="dash-container dash-footer-inner">
-      <span>Held judge demo. Release is plain code, not a model. No owner data here.</span>
+      <span>Held judge demo. Release is plain code, not a model.</span>
       <a href="/">Back to the site</a>
     </div>
   </footer>
