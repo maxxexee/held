@@ -1,0 +1,20 @@
+{
+  "name": "held-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Held, a personal agent on one Fly Sprite that releases letters, memories, and promises by plain-code rules.",
+  "type": "module",
+  "bin": {
+    "held": "bin/held.js",
+    "held-web": "bin/held-web.js",
+    "held-tick": "bin/held-tick.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node bin/held.js demo",
+    "web": "node bin/held-web.js"
+  }
+}

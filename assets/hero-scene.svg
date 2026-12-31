@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 560" width="1600" height="560" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">Held hero scene</title>
+  <desc id="hero-desc">A bluebird postmaster in a red scarf stands beside a red mailbox on a snowy hill with a glowing little server and a mug of cocoa. Behind them are snow-covered pines with string lights and a cabin with a warm window.</desc>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .bulb { animation: bulb-twinkle 2.6s ease-in-out infinite; }
+      .bulb-2 { animation-delay: -0.4s; }
+      .bulb-3 { animation-delay: -0.9s; }
+      .bulb-4 { animation-delay: -1.4s; }
+      .bulb-5 { animation-delay: -1.9s; }
+      .bulb-6 { animation-delay: -0.6s; }
+      .bulb-7 { animation-delay: -1.1s; }
+      .bulb-8 { animation-delay: -1.7s; }
+      .smoke { animation: smoke-puff 4.2s ease-in-out infinite; }
+      .flag { animation: flag-wave 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 0 50%; }
+      .sprite-body { animation: sprite-bob 3.6s ease-in-out infinite; }
+      .eye { animation: eye-blink 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .steam { animation: steam-rise 3.4s ease-in-out infinite; }
+      .bird { animation: bird-bob 3.8s ease-in-out infinite; }
+      .scarf-tail { animation: scarf-sway 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 0; }
+      .snow { animation: snow-fall var(--d, 12s) linear infinite; animation-delay: var(--delay, 0s); }
+      .star { animation: star-twinkle 2.4s ease-in-out infinite; }
+      .star-2 { animation-delay: -0.7s; }
+      .star-3 { animation-delay: -1.4s; }
+      .star-4 { animation-delay: -0.3s; }
+    }
+    @keyframes bulb-twinkle { 50% { opacity: 0.55; } }
+    @keyframes smoke-puff { 0%, 100% { opacity: 0.45; transform: translateY(0); } 50% { opacity: 0.2; transform: translateY(-5px); } }
+    @keyframes flag-wave { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-5deg); } }
+    @keyframes sprite-bob { 50% { transform: translateY(-3px); } }
+    @keyframes eye-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+    @keyframes steam-rise { 0%, 100% { opacity: 0.55; transform: translateY(0); } 50% { opacity: 0.22; transform: translateY(-6px); } }
+    @keyframes bird-bob { 50% { transform: translateY(-3px); } }
+    @keyframes scarf-sway { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(4deg); } }
+    @keyframes snow-fall { 0% { transform: translateY(-26px); opacity: 0; } 12% { opacity: 0.9; } 85% { opacity: 0.9; } 100% { transform: translateY(84px); opacity: 0; } }
+    @keyframes star-twinkle { 50% { opacity: 0.3; } }
+  </style>
+  <defs>
+    <filter id="ink" x="-4%" y="-6%" width="108%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="2" seed="11" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <linearGradient id="boxGrad" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#c93a5c"/>
+      <stop offset="1" stop-color="#8f2142"/>
+    </linearGradient>
+    <linearGradient id="spriteGrad" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#b9acff"/>
+      <stop offset="1" stop-color="#7b6cf0"/>
+    </linearGradient>
+    <linearGradient id="cabinGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7e6c8"/>
+      <stop offset="1" stop-color="#e8cfa6"/>
+    </linearGradient>
+    <radialGradient id="bulbGlow">
+      <stop offset="0" stop-color="#fff3b0" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="warmGlow">
+      <stop offset="0" stop-color="#ffbe5c" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#ffbe5c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lampGlow">
+      <stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+    </radialGradient>
+    <g id="pine">
+      <rect x="-9" y="-34" width="18" height="36" rx="4" fill="#7a5442" stroke="#22183c" stroke-width="5"/>
+      <path d="M-70,-30 L0,-114 L70,-30 Z" fill="#2f6b4f" stroke="#22183c" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M-55,-92 L0,-168 L55,-92 Z" fill="#2f6b4f" stroke="#22183c" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M-39,-140 L0,-214 L39,-140 Z" fill="#367658" stroke="#22183c" stroke-width="6" stroke-linejoin="round"/>
+      <ellipse cx="-8" cy="-198" rx="17" ry="7" transform="rotate(-34 -8 -198)" fill="#fbfaff" stroke="#22183c" stroke-width="4"/>
+      <ellipse cx="-26" cy="-112" rx="16" ry="7" transform="rotate(-34 -26 -112)" fill="#fbfaff" stroke="#22183c" stroke-width="4"/>
+      <ellipse cx="-38" cy="-52" rx="17" ry="7" transform="rotate(-34 -38 -52)" fill="#fbfaff" stroke="#22183c" stroke-width="4"/>
+    </g>
+  </defs>
+
+  <g filter="url(#ink)">
+    <!-- distant pines -->
+    <g opacity=".62">
+      <use href="#pine" transform="translate(150 452) scale(0.72)"/>
+      <use href="#pine" transform="translate(860 448) scale(0.6)"/>
+      <use href="#pine" transform="translate(1080 452) scale(0.72)"/>
+      <use href="#pine" transform="translate(1330 450) scale(0.66)"/>
+      <use href="#pine" transform="translate(1470 456) scale(0.78)"/>
+    </g>
+    <!-- back hill -->
+    <path d="M0,438 C150,404 280,426 430,446 C600,468 720,436 900,438 C1080,440 1220,460 1400,438 C1486,427 1550,432 1600,442 L1600,560 L0,560 Z" fill="#e4e8ff" stroke="#22183c" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- string light wires -->
+    <path d="M58,272 Q250,360 470,282" fill="none" stroke="#22183c" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+    <path d="M1312,300 Q1430,356 1548,282" fill="none" stroke="#22183c" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+
+    <!-- left trees -->
+    <use href="#pine" transform="translate(46 520) scale(1.42)"/>
+    <use href="#pine" transform="translate(252 520) scale(1.02)"/>
+    <!-- right trees -->
+    <use href="#pine" transform="translate(1388 522) scale(1.22)"/>
+    <use href="#pine" transform="translate(1546 526) scale(1.46)"/>
+
+    <!-- cabin -->
+    <g>
+      <ellipse cx="1240" cy="490" rx="150" ry="62" fill="url(#warmGlow)"/>
+      <rect x="1250" y="340" width="28" height="58" fill="#b3554a" stroke="#22183c" stroke-width="5"/>
+      <rect x="1244" y="330" width="40" height="14" rx="6" fill="#fbfaff" stroke="#22183c" stroke-width="4"/>
+      <rect x="1134" y="398" width="150" height="104" rx="5" fill="url(#cabinGrad)" stroke="#22183c" stroke-width="6"/>
+      <path d="M1138,428 H1280 M1138,458 H1280" stroke="#22183c" stroke-width="3" opacity=".28"/>
+      <path d="M1108,402 L1209,320 L1310,402 Z" fill="#f4f5ff" stroke="#22183c" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M1140,390 Q1209,372 1278,390" fill="none" stroke="#22183c" stroke-width="3" opacity=".3"/>
+      <path d="M1180,456 C1180,442 1220,442 1220,456 V502 H1180 Z" fill="#9a2547" stroke="#22183c" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="1210" cy="480" r="4.5" fill="#f2c14e" stroke="#22183c" stroke-width="3"/>
+      <rect x="1238" y="432" width="42" height="42" fill="#ffbe5c" stroke="#22183c" stroke-width="5"/>
+      <path d="M1259,432 V474 M1238,453 H1280" stroke="#22183c" stroke-width="4"/>
+      <rect x="1232" y="470" width="54" height="11" rx="5.5" fill="#fbfaff" stroke="#22183c" stroke-width="4"/>
+    </g>
+
+    <!-- mailbox post -->
+    <rect x="628" y="354" width="26" height="160" rx="4" fill="#7a5442" stroke="#22183c" stroke-width="6"/>
+
+    <!-- envelope in slot -->
+    <g transform="rotate(-10 620 300)">
+      <rect x="566" y="242" width="108" height="76" rx="6" fill="#fff6e4" stroke="#22183c" stroke-width="5"/>
+      <path d="M566,248 L620,292 L674,248" fill="none" stroke="#22183c" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="620" cy="292" r="14" fill="#c1395b" stroke="#22183c" stroke-width="4"/>
+      <circle cx="620" cy="292" r="6" fill="none" stroke="#ffe9c9" stroke-width="3"/>
+    </g>
+
+    <!-- mailbox body -->
+    <path d="M542,368 V306 C542,266 574,244 644,244 C714,244 746,266 746,306 V368 Z" fill="url(#boxGrad)" stroke="#22183c" stroke-width="7" stroke-linejoin="round"/>
+    <!-- slot lip -->
+    <rect x="560" y="292" width="112" height="20" rx="10" fill="#22183c"/>
+    <path d="M552,346 Q644,364 736,346" fill="none" stroke="#22183c" stroke-width="5" opacity=".45"/>
+    <!-- clock -->
+    <circle cx="694" cy="312" r="25" fill="#fff6e4" stroke="#22183c" stroke-width="5"/>
+    <path d="M694,296 V312 L706,320" fill="none" stroke="#22183c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M694,291 V294 M713,312 H710 M694,333 V330 M675,312 H678" stroke="#22183c" stroke-width="4" stroke-linecap="round"/>
+    <!-- padlock -->
+    <path d="M610,336 V324 C610,311 636,311 636,324 V336" fill="none" stroke="#22183c" stroke-width="5" stroke-linecap="round"/>
+    <rect x="600" y="334" width="46" height="34" rx="8" fill="#f2c14e" stroke="#22183c" stroke-width="5"/>
+    <circle cx="623" cy="348" r="4.5" fill="#22183c"/>
+    <path d="M623,351 V357" stroke="#22183c" stroke-width="4" stroke-linecap="round"/>
+    <!-- flag pole -->
+    <path d="M762,352 V278" stroke="#22183c" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="762" cy="352" r="9" fill="#fff6e4" stroke="#22183c" stroke-width="4"/>
+
+    <!-- snow mound under post -->
+    <ellipse cx="641" cy="518" rx="52" ry="15" fill="#fbfaff" stroke="#22183c" stroke-width="5"/>
+
+    <!-- front snow -->
+    <path d="M0,502 C170,486 320,504 480,514 C660,525 820,506 990,508 C1170,510 1340,522 1500,505 C1530,502 1570,503 1600,508 L1600,560 L0,560 Z" fill="#fbfaff" stroke="#22183c" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- glow lights -->
+  <g>
+    <g class="bulb bulb-1"><circle cx="120" cy="305" r="22" fill="url(#bulbGlow)"/><circle cx="120" cy="305" r="7" fill="#ffd166"/></g>
+    <g class="bulb bulb-2"><circle cx="205" cy="326" r="22" fill="url(#bulbGlow)"/><circle cx="205" cy="326" r="7" fill="#f86d60"/></g>
+    <g class="bulb bulb-3"><circle cx="292" cy="325" r="22" fill="url(#bulbGlow)"/><circle cx="292" cy="325" r="7" fill="#6dd68a"/></g>
+    <g class="bulb bulb-4"><circle cx="378" cy="306" r="22" fill="url(#bulbGlow)"/><circle cx="378" cy="306" r="7" fill="#c7a6ff"/></g>
+    <g class="bulb bulb-5"><circle cx="448" cy="287" r="22" fill="url(#bulbGlow)"/><circle cx="448" cy="287" r="7" fill="#ffd166"/></g>
+    <g class="bulb bulb-6"><circle cx="1364" cy="320" r="20" fill="url(#bulbGlow)"/><circle cx="1364" cy="320" r="6.5" fill="#6dd68a"/></g>
+    <g class="bulb bulb-7"><circle cx="1440" cy="330" r="20" fill="url(#bulbGlow)"/><circle cx="1440" cy="330" r="6.5" fill="#ffd166"/></g>
+    <g class="bulb bulb-8"><circle cx="1512" cy="310" r="20" fill="url(#bulbGlow)"/><circle cx="1512" cy="310" r="6.5" fill="#f86d60"/></g>
+  </g>
+
+  <!-- cabin smoke -->
+  <path class="smoke" d="M1264,326 C1252,308 1278,298 1266,278 C1259,266 1270,256 1266,244" fill="none" stroke="#22183c" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+
+  <!-- mailbox flag -->
+  <path class="flag" d="M762,280 L812,292 L762,308 Z" fill="#f86d60" stroke="#22183c" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- little sprite server -->
+  <g>
+    <ellipse cx="930" cy="512" rx="74" ry="15" fill="#fbfaff" stroke="#22183c" stroke-width="5"/>
+    <g class="sprite-body">
+      <circle cx="930" cy="384" r="34" fill="url(#lampGlow)"/>
+      <path d="M930,406 V392" stroke="#22183c" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="930" cy="384" r="11" fill="#ffd166" stroke="#22183c" stroke-width="5"/>
+      <rect x="884" y="406" width="92" height="102" rx="20" fill="url(#spriteGrad)" stroke="#22183c" stroke-width="6"/>
+      <circle class="eye" cx="912" cy="450" r="5.5" fill="#22183c"/><circle class="eye" cx="948" cy="450" r="5.5" fill="#22183c"/>
+      <circle class="eye" cx="914" cy="448" r="1.8" fill="#fff"/><circle class="eye" cx="950" cy="448" r="1.8" fill="#fff"/>
+      <path d="M919,468 Q930,478 941,468" fill="none" stroke="#22183c" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="900" cy="462" r="6.5" fill="#f58fa3" opacity=".55"/><circle cx="960" cy="462" r="6.5" fill="#f58fa3" opacity=".55"/>
+      <path d="M884,458 C874,460 867,466 862,474" fill="none" stroke="#22183c" stroke-width="5" stroke-linecap="round"/>
+      <path d="M976,458 C987,460 994,467 999,476" fill="none" stroke="#22183c" stroke-width="5" stroke-linecap="round"/>
+      <rect x="913" y="486" width="34" height="6" rx="3" fill="#fff6e4" opacity=".7"/>
+    </g>
+  </g>
+
+  <!-- cocoa mug -->
+  <g>
+    <ellipse cx="1044" cy="512" rx="40" ry="10" fill="#fbfaff" stroke="#22183c" stroke-width="4"/>
+    <path d="M1036,478 C1060,478 1060,504 1036,504" fill="none" stroke="#22183c" stroke-width="5"/>
+    <rect x="998" y="472" width="44" height="40" rx="9" fill="#b32b4c" stroke="#22183c" stroke-width="5"/>
+    <path class="steam" d="M1014,464 C1006,452 1022,444 1014,430 M1030,464 C1022,452 1038,444 1030,430" fill="none" stroke="#22183c" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+  </g>
+
+  <!-- bluebird postmaster -->
+  <g class="bird">
+    <ellipse cx="408" cy="516" rx="64" ry="13" fill="#fbfaff" stroke="#22183c" stroke-width="5"/>
+    <!-- tail -->
+    <path d="M356,432 L318,452 L342,458 L326,476 L366,462 Z" fill="#7f8ef0" stroke="#22183c" stroke-width="5" stroke-linejoin="round"/>
+    <!-- legs -->
+    <path d="M392,468 V508 M420,468 V508" stroke="#e8883a" stroke-width="6" stroke-linecap="round"/>
+    <path d="M384,508 H400 M412,508 H428" stroke="#e8883a" stroke-width="6" stroke-linecap="round"/>
+    <!-- body -->
+    <ellipse cx="410" cy="404" rx="60" ry="70" fill="#93a0f8" stroke="#22183c" stroke-width="6"/>
+    <ellipse cx="414" cy="432" rx="36" ry="38" fill="#fff6e4" stroke="#22183c" stroke-width="4"/>
+    <!-- scarf -->
+    <path d="M356,354 Q410,378 464,354 L462,378 Q410,402 358,378 Z" fill="#b32b4c" stroke="#22183c" stroke-width="5" stroke-linejoin="round"/>
+    <g class="scarf-tail">
+      <path d="M360,374 L348,422 L374,416 L372,382 Z" fill="#b32b4c" stroke="#22183c" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M354,414 V424 M361,412 V422 M368,410 V420" stroke="#22183c" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <!-- face -->
+    <circle cx="390" cy="366" r="6" fill="#22183c"/><circle cx="422" cy="366" r="6" fill="#22183c"/>
+    <circle cx="392" cy="364" r="2" fill="#fff"/><circle cx="424" cy="364" r="2" fill="#fff"/>
+    <path d="M400,376 L428,382 L402,394 Z" fill="#f6a24a" stroke="#22183c" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="378" cy="384" r="7" fill="#f58fa3" opacity=".5"/><circle cx="436" cy="384" r="7" fill="#f58fa3" opacity=".5"/>
+    <!-- hat -->
+    <path d="M374,345 C376,314 440,308 448,345 Z" fill="#2f6b4f" stroke="#22183c" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="368" y="338" width="88" height="15" rx="7.5" fill="#3d7f61" stroke="#22183c" stroke-width="5"/>
+    <circle cx="412" cy="308" r="12" fill="#fff6e4" stroke="#22183c" stroke-width="5"/>
+    <!-- wing holding envelope -->
+    <path d="M444,404 C478,394 492,424 476,450 C462,468 442,462 434,446 Z" fill="#7f8ef0" stroke="#22183c" stroke-width="5" stroke-linejoin="round"/>
+    <g transform="rotate(8 508 428)">
+      <rect x="464" y="398" width="82" height="56" rx="6" fill="#fff6e4" stroke="#22183c" stroke-width="5"/>
+      <path d="M464,404 L505,436 L546,404" fill="none" stroke="#22183c" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="505" cy="436" r="10" fill="#c1395b" stroke="#22183c" stroke-width="4"/>
+    </g>
+  </g>
+
+  <!-- snowflakes -->
+  <g fill="#ffffff" opacity=".9">
+    <circle class="snow" style="--d:13s;--delay:-2s" cx="180" cy="120" r="4"/>
+    <circle class="snow" style="--d:9s;--delay:-5s" cx="330" cy="70" r="3"/>
+    <circle class="snow" style="--d:15s;--delay:-8s" cx="520" cy="140" r="4.5"/>
+    <circle class="snow" style="--d:11s;--delay:-3s" cx="700" cy="80" r="3"/>
+    <circle class="snow" style="--d:14s;--delay:-9s" cx="880" cy="150" r="4"/>
+    <circle class="snow" style="--d:10s;--delay:-6s" cx="1040" cy="70" r="3.5"/>
+    <circle class="snow" style="--d:12s;--delay:-1s" cx="1260" cy="130" r="4"/>
+    <circle class="snow" style="--d:9s;--delay:-4s" cx="1420" cy="90" r="3"/>
+    <circle class="snow" style="--d:15s;--delay:-7s" cx="1520" cy="170" r="4.5"/>
+    <circle class="snow" style="--d:10s;--delay:-3s" cx="420" cy="200" r="3"/>
+    <circle class="snow" style="--d:13s;--delay:-8s" cx="790" cy="230" r="3"/>
+    <circle class="snow" style="--d:11s;--delay:-5s" cx="1120" cy="220" r="3"/>
+    <circle class="snow" style="--d:12s;--delay:-2s" cx="980" cy="300" r="2.5"/>
+    <circle class="snow" style="--d:9s;--delay:-6s" cx="240" cy="250" r="2.5"/>
+    <circle class="snow" style="--d:14s;--delay:-4s" cx="160" cy="360" r="3"/>
+  </g>
+  <g stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity=".75">
+    <path class="star star-1" d="M628,116 V132 M621,120 L635,128 M635,120 L621,128"/>
+    <path class="star star-2" d="M1368,148 V164 M1361,152 L1375,160 M1375,152 L1361,160"/>
+    <path class="star star-3" d="M96,164 V180 M89,168 L103,176 M103,168 L89,176"/>
+    <path class="star star-4" d="M1006,168 V184 M999,172 L1013,180 M1013,172 L999,180"/>
+  </g>
+</svg>

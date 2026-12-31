@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="send-title">
+  <title id="send-title">A sealed envelope with a wax seal beside an alarm clock</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .clock { animation: clock-rock 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+      .bell { animation: bell-rattle 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+      .bell-2 { animation-delay: -0.08s; }
+      .clock-hand { animation: clock-spin 14s linear infinite; transform-origin: 159px 170px; }
+      .letter { animation: letter-float 4.4s ease-in-out infinite; }
+      .seal { animation: seal-pulse 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .snow { animation: snow-fall var(--d, 11s) linear infinite; animation-delay: var(--delay, 0s); }
+    }
+    @keyframes clock-rock { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(-1.6deg); } 60% { transform: rotate(1.6deg); } }
+    @keyframes bell-rattle { 0%, 40%, 100% { transform: rotate(0deg); } 10% { transform: rotate(-9deg); } 25% { transform: rotate(9deg); } }
+    @keyframes clock-spin { to { transform: rotate(360deg); } }
+    @keyframes letter-float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-5px) rotate(1.5deg); } }
+    @keyframes seal-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+    @keyframes snow-fall { 0% { transform: translateY(-24px); opacity: 0; } 12% { opacity: 0.9; } 85% { opacity: 0.9; } 100% { transform: translateY(70px); opacity: 0; } }
+  </style>
+  <defs>
+    <filter id="ink" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="5" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#e4e8ff"/>
+      <stop offset="1" stop-color="#b7c0fb"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="360" fill="url(#sky)"/>
+  <g filter="url(#ink)">
+    <path d="M0,300 C80,288 150,304 240,308 C330,312 400,296 480,302 L480,360 L0,360 Z" fill="#fbfaff" stroke="#22183c" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- alarm clock -->
+  <g class="clock">
+    <path d="M122,222 L102,262 M194,222 L214,262" stroke="#22183c" stroke-width="7" stroke-linecap="round"/>
+    <path d="M94,262 H116 M206,262 H228" stroke="#22183c" stroke-width="7" stroke-linecap="round"/>
+    <g class="bell"><circle cx="118" cy="108" r="20" fill="#c93a5c" stroke="#22183c" stroke-width="5"/></g>
+    <g class="bell bell-2"><circle cx="200" cy="108" r="20" fill="#c93a5c" stroke="#22183c" stroke-width="5"/></g>
+    <path d="M150,86 V70 M170,86 V70" stroke="#22183c" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="160" cy="74" r="6" fill="#f2c14e" stroke="#22183c" stroke-width="4"/>
+    <circle cx="159" cy="170" r="64" fill="#fff6e4" stroke="#22183c" stroke-width="6"/>
+    <circle cx="159" cy="170" r="52" fill="none" stroke="#22183c" stroke-width="3" opacity=".25"/>
+    <path d="M159,124 V132 M205,170 H197 M159,216 V208 M113,170 H121" stroke="#22183c" stroke-width="4" stroke-linecap="round"/>
+    <path d="M159,170 L184,182" stroke="#22183c" stroke-width="6" stroke-linecap="round"/>
+    <path class="clock-hand" d="M159,170 V136" stroke="#22183c" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="159" cy="170" r="5" fill="#22183c"/>
+  </g>
+
+  <!-- envelope -->
+  <g class="letter">
+    <g transform="rotate(7 336 194)">
+      <rect x="250" y="136" width="172" height="118" rx="8" fill="#fff6e4" stroke="#22183c" stroke-width="6"/>
+      <path d="M250,184 H422 M336,146 V254" stroke="#f2c14e" stroke-width="5"/>
+      <path d="M250,146 L336,208 L422,146" fill="none" stroke="#22183c" stroke-width="5" stroke-linejoin="round"/>
+      <g class="seal">
+        <circle cx="336" cy="208" r="22" fill="#c1395b" stroke="#22183c" stroke-width="5"/>
+        <circle cx="336" cy="208" r="11" fill="none" stroke="#ffe9c9" stroke-width="4"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- pine sprig -->
+  <g>
+    <path d="M392,312 C412,288 438,276 468,278" fill="none" stroke="#2f6b4f" stroke-width="6" stroke-linecap="round"/>
+    <path d="M410,296 L402,278 M424,288 L420,268 M440,282 L442,262 M456,278 L464,262 M416,302 L436,304 M432,292 L452,292" stroke="#2f6b4f" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="428" cy="314" r="7" fill="#c1395b" stroke="#22183c" stroke-width="4"/>
+    <circle cx="452" cy="308" r="6" fill="#c1395b" stroke="#22183c" stroke-width="4"/>
+  </g>
+
+  <!-- snowflakes -->
+  <g fill="#ffffff" opacity=".9">
+    <circle class="snow" style="--d:10s;--delay:-2s" cx="62" cy="52" r="4"/>
+    <circle class="snow" style="--d:12s;--delay:-6s" cx="248" cy="46" r="3.5"/>
+    <circle class="snow" style="--d:9s;--delay:-4s" cx="420" cy="60" r="4"/>
+    <circle class="snow" style="--d:11s;--delay:-7s" cx="60" cy="180" r="3"/>
+    <circle class="snow" style="--d:13s;--delay:-1s" cx="458" cy="196" r="3.5"/>
+    <circle class="snow" style="--d:10s;--delay:-5s" cx="292" cy="86" r="3"/>
+  </g>
+</svg>

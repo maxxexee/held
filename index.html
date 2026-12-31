@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Held: hold it until it matters</title>
+  <meta name="description" content="Held keeps your letters, memories, and promises safe, then hands them over at the right time. It runs on one Fly Sprite.">
+  <meta name="theme-color" content="#d8e3ff">
+  <meta property="og:title" content="Held: hold it until it matters">
+  <meta property="og:description" content="A small helper on a Fly Sprite that keeps letters, memories, and promises until the right moment.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Fricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Held, back to top">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+          <rect x="4" y="9" width="32" height="24" rx="6" fill="#fff6e4" stroke="#22183c" stroke-width="3"/>
+          <path d="M5.5,13 L20,24 L34.5,13" fill="none" stroke="#22183c" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="20" cy="25" r="6" fill="#c1395b" stroke="#22183c" stroke-width="2.5"/>
+        </svg>
+        <span>Held</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#why">Why a Sprite</a>
+        <a href="#modes">Three modes</a>
+        <a href="#demo">Demo</a>
+        <a href="#connectors">Connectors</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-orange btn-small" href="/dashboard">Sign in</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-sky" aria-hidden="true"></div>
+      <div class="hero-flakes" aria-hidden="true">
+        <span style="--x:5%;--s:5px;--d:12s;--delay:-1s;--drift:26px"></span>
+        <span style="--x:14%;--s:3px;--d:9s;--delay:-4s;--drift:-18px"></span>
+        <span style="--x:24%;--s:6px;--d:14s;--delay:-6s;--drift:34px"></span>
+        <span style="--x:33%;--s:4px;--d:10s;--delay:-2s;--drift:-22px"></span>
+        <span style="--x:44%;--s:5px;--d:13s;--delay:-8s;--drift:20px"></span>
+        <span style="--x:55%;--s:3px;--d:11s;--delay:-5s;--drift:-30px"></span>
+        <span style="--x:64%;--s:6px;--d:15s;--delay:-3s;--drift:24px"></span>
+        <span style="--x:73%;--s:4px;--d:10s;--delay:-7s;--drift:-16px"></span>
+        <span style="--x:82%;--s:5px;--d:12s;--delay:-9s;--drift:28px"></span>
+        <span style="--x:90%;--s:3px;--d:9s;--delay:-2s;--drift:-20px"></span>
+        <span style="--x:96%;--s:6px;--d:14s;--delay:-6s;--drift:18px"></span>
+      </div>
+
+      <div class="container hero-copy">
+        <p class="hero-kicker">
+          <svg viewBox="-8 -8 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M0,-6.5 V6.5 M-5.6,-3.2 L5.6,3.2 M-5.6,3.2 L5.6,-3.2"/></svg>
+          <span>Made for Fly.io Hack-mas 2026</span>
+          <svg viewBox="-8 -8 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M0,-6.5 V6.5 M-5.6,-3.2 L5.6,3.2 M-5.6,3.2 L5.6,-3.2"/></svg>
+        </p>
+        <h1 id="hero-heading">
+          Hold it until<br>
+          <em>it matters.
+            <svg class="scribble" viewBox="0 0 320 20" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="scribble-grad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#34d399"/>
+                  <stop offset="1" stop-color="#7c3aed"/>
+                </linearGradient>
+              </defs>
+              <path d="M6,13 C62,4 122,16 182,9 C242,2 284,12 314,7" fill="none" stroke="url(#scribble-grad)" stroke-width="7" stroke-linecap="round"/>
+            </svg>
+          </em>
+        </h1>
+        <p class="hero-lede">
+          Held keeps your letters, memories, and promises safe, then hands them over at the right moment. Even years from now.
+        </p>
+        <p class="hero-note">
+          It runs on one Sprite, a small computer from Fly.io that keeps your files even when it sleeps, and four connectors (safe links to other apps).
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-orange btn-lg" href="#modes">
+            See the three modes
+            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5,8 H13 M9,4 L13,8 L9,12"/></svg>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#demo">Watch the demo</a>
+        </div>
+        <ul class="hero-chips" aria-label="Built with">
+          <li>Fly Sprite</li>
+          <li>Box</li>
+          <li>Pinecone</li>
+          <li>Deepgram</li>
+          <li>Resend</li>
+        </ul>
+      </div>
+
+      <div class="hero-scene">
+        <img src="assets/hero-scene.svg" width="1600" height="560" fetchpriority="high"
+          alt="Hand-drawn winter scene: a bluebird postmaster in a red scarf stands beside a red mailbox with a clock and padlock on a snowy hill. A glowing little purple server sits nearby with a mug of cocoa. Behind them are snow-covered pines with string lights and a cabin with a warm window.">
+      </div>
+    </section>
+
+    <section class="section section-cream" id="why" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Why a Sprite</p>
+          <h2 id="why-heading">A computer with nowhere to be but <em>here.</em></h2>
+          <p class="section-lede">
+            A Sprite is a small computer from Fly.io. It stays off most of the time, and its files stay safe when it sleeps. When a date arrives or a message needs an answer, it wakes up with everything in place. Held sleeps most of the year and wakes only when it is needed.
+          </p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card" data-reveal>
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5,14 L16,6 L27,14"/>
+                <path d="M8,13 V25 H24 V13"/>
+                <path d="M13,25 V18 H19 V25"/>
+              </svg>
+            </div>
+            <h3>It stays put.</h3>
+            <p>Your letters stay on its own drive, even when the computer sleeps or restarts. You do not need to leave a laptop open or rent a big server while it rests.</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="16" cy="18" r="9"/>
+                <path d="M16,13 V18 L20,20"/>
+                <path d="M9,8 Q11,5.5 14,5"/>
+                <path d="M18,5 Q21,5.5 23,8"/>
+                <path d="M11,27 L9,29 M21,27 L23,29"/>
+              </svg>
+            </div>
+            <h3>It wakes on time.</h3>
+            <p>A date arrives, or an email lands. The Sprite wakes, follows the rule, sends what it should, and goes back to sleep.</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="7" y="14" width="18" height="13" rx="3"/>
+                <path d="M11,14 V11 C11,5.5 21,5.5 21,11 V14"/>
+                <circle cx="16" cy="20" r="2"/>
+                <path d="M16,22 V24"/>
+              </svg>
+            </div>
+            <h3>It never holds the keys.</h3>
+            <p>Held reaches Box, Pinecone, Deepgram, and Resend through Sprites connectors (safe links to other apps). Your app keys (the passwords for those apps) stay in a safe box at Fly.io. They never sit on the Sprite.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="modes" aria-labelledby="modes-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">One helper, three rules</p>
+          <h2 id="modes-heading">Send it later. Keep it forever. <em>Settle it fair.</em></h2>
+          <p class="section-lede">
+            Every mode uses the same Sprite, the same clock, and the same way out. What changes is the rule that decides when something comes out. Four helpers do the work behind it: Box stores your letters, Resend sends the email, Pinecone remembers what you wrote, and Deepgram listens to voice notes.
+          </p>
+        </div>
+        <div class="mode-grid">
+          <article class="mode-card" data-reveal>
+            <div class="mode-art">
+              <img src="assets/mode-send-later.svg" width="480" height="360" loading="lazy"
+                alt="Hand-drawn sealed envelope with a wax seal and twine beside a red alarm clock.">
+            </div>
+            <div class="mode-body">
+              <p class="mode-tag">01 &middot; Date rule</p>
+              <h3>Send later</h3>
+              <p>Write a letter, add photos, pick a day. Held keeps the capsule in Box and delivers it on that day. A fifth anniversary, a kid's eighteenth birthday, a note to your future self.</p>
+              <p class="mode-rule">Let it go when the date arrives.</p>
+              <ul class="chip-row" aria-label="Tools used">
+                <li class="chip">Box</li>
+                <li class="chip">Resend</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="mode-card" data-reveal>
+            <div class="mode-art">
+              <img src="assets/mode-remember.svg" width="480" height="360" loading="lazy"
+                alt="Hand-drawn open family photo album beside a bowl of soup, a striped mug, and a recipe card.">
+            </div>
+            <div class="mode-body">
+              <p class="mode-tag">02 &middot; Inbox rule</p>
+              <h3>Remember</h3>
+              <p>Send in recipes, photos, and voice notes. Held files them in Box, remembers them with Pinecone, and answers questions by email or voice. Ask it for Grandma's soup recipe in 2031.</p>
+              <p class="mode-rule">Keep it, find it, answer it.</p>
+              <ul class="chip-row" aria-label="Tools used">
+                <li class="chip">Box</li>
+                <li class="chip">Pinecone</li>
+                <li class="chip">Deepgram</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="mode-card" data-reveal>
+            <div class="mode-art">
+              <img src="assets/mode-settle.svg" width="480" height="360" loading="lazy"
+                alt="Hand-drawn crimson pouch with a gold coin in front of a balance scale.">
+            </div>
+            <div class="mode-body">
+              <p class="mode-tag">03 &middot; Condition rule</p>
+              <h3>Settle</h3>
+              <p>Two friends agree on a condition and a day. Held holds the proof or what they put on the line, checks the condition when the day comes, and lets it go only then. A bet, a promise, a deal among friends.</p>
+              <p class="mode-rule">Let it go only when the condition is met.</p>
+              <ul class="chip-row" aria-label="Tools used">
+                <li class="chip">Box</li>
+                <li class="chip">Resend</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-lav" id="demo" aria-labelledby="demo-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">The demo, in three beats</p>
+          <h2 id="demo-heading">Sealed today. <em>Opened in 2032.</em></h2>
+          <p class="section-lede">
+            The demo follows one capsule. You seal it on December 26, 2026. Held opens it on January 1, 2032.
+          </p>
+        </div>
+
+        <div class="capsule" data-capsule data-reveal>
+          <div class="capsule-stage">
+            <button type="button" class="capsule-env-button" data-capsule-env aria-label="Try to open the capsule early">
+              <svg class="capsule-svg" viewBox="0 0 480 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="capSky" x1="0" y1="0" x2="0.2" y2="1">
+                    <stop offset="0" stop-color="#e4e8ff"/>
+                    <stop offset="1" stop-color="#b7c0fb"/>
+                  </linearGradient>
+                </defs>
+                <rect width="480" height="360" fill="url(#capSky)"/>
+                <path d="M0,300 C80,288 150,304 240,308 C330,312 400,296 480,302 L480,360 L0,360 Z" fill="#fbfaff" stroke="#22183c" stroke-width="5" stroke-linejoin="round"/>
+                <ellipse cx="240" cy="306" rx="132" ry="18" fill="#22183c" opacity=".12"/>
+                <g class="cap-env">
+                  <rect x="110" y="150" width="260" height="150" rx="12" fill="#fff6e4" stroke="#22183c" stroke-width="6"/>
+                  <g class="cap-flap">
+                    <path d="M110,150 L240,242 L370,150 Z" fill="#f7e9cf" stroke="#22183c" stroke-width="6" stroke-linejoin="round"/>
+                  </g>
+                  <g class="cap-letter">
+                    <rect x="150" y="120" width="180" height="150" rx="8" fill="#fffcf6" stroke="#22183c" stroke-width="4"/>
+                    <text x="166" y="146" class="cap-letter-date">Jan 1, 2032</text>
+                    <text x="166" y="173" class="cap-letter-title">It is time.</text>
+                    <rect x="166" y="188" width="58" height="46" rx="3" fill="#cfd6ff" stroke="#22183c" stroke-width="3"/>
+                    <circle cx="208" cy="202" r="6" fill="#ffd166"/>
+                    <path d="M166,226 L184,208 L196,220 L206,212 L224,230 V234 H166 Z" fill="#357457" stroke="#22183c" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M240,200 H312 M240,213 H298 M240,226 H306" stroke="#22183c" stroke-width="4" stroke-linecap="round" opacity=".38"/>
+                  </g>
+                  <g class="cap-seal">
+                    <circle cx="240" cy="236" r="28" fill="#c1395b" stroke="#22183c" stroke-width="5"/>
+                    <circle cx="240" cy="236" r="15" fill="none" stroke="#ffe9c9" stroke-width="3.5" opacity=".7"/>
+                    <path class="cap-shackle" d="M232,236 V228 C232,217 248,217 248,228 V236" fill="none" stroke="#22183c" stroke-width="4" stroke-linecap="round"/>
+                    <rect x="229" y="234" width="22" height="18" rx="5" fill="#f2c14e" stroke="#22183c" stroke-width="3.5"/>
+                    <circle cx="240" cy="241" r="2.4" fill="#22183c"/>
+                    <path d="M240,243 V247" stroke="#22183c" stroke-width="2.6" stroke-linecap="round"/>
+                  </g>
+                  <g class="cap-stamp">
+                    <g transform="rotate(-7 314 194)">
+                      <rect x="262" y="174" width="104" height="40" rx="8" fill="#fffcf6" fill-opacity=".92" stroke="#c1395b" stroke-width="4"/>
+                      <text x="314" y="200" class="cap-stamp-text">NOT YET</text>
+                    </g>
+                  </g>
+                </g>
+                <g class="cap-sparkles">
+                  <path d="M76,96 V114 M67,105 H85"/>
+                  <path d="M410,88 V104 M402,96 H418"/>
+                  <path d="M416,210 V226 M408,218 H424"/>
+                  <path d="M60,214 V228 M53,221 H67"/>
+                  <path d="M132,86 L138,98 L150,104 L138,110 L132,122 L126,110 L114,104 L126,98 Z"/>
+                  <path d="M348,64 L352,72 L360,76 L352,80 L348,88 L344,80 L336,76 L344,72 Z"/>
+                </g>
+              </svg>
+            </button>
+            <div class="capsule-confetti" aria-hidden="true">
+              <span style="--dx:-92px;--dy:-116px;--rot:-70deg;--c:#f86d60"></span>
+              <span style="--dx:-58px;--dy:-146px;--rot:40deg;--c:#ffd166"></span>
+              <span style="--dx:-24px;--dy:-128px;--rot:-30deg;--c:#7c3aed"></span>
+              <span style="--dx:16px;--dy:-150px;--rot:60deg;--c:#34d399"></span>
+              <span style="--dx:52px;--dy:-126px;--rot:-45deg;--c:#f86d60"></span>
+              <span style="--dx:88px;--dy:-104px;--rot:75deg;--c:#ffd166"></span>
+              <span style="--dx:-74px;--dy:-84px;--rot:30deg;--c:#34d399"></span>
+              <span style="--dx:70px;--dy:-76px;--rot:-60deg;--c:#7c3aed"></span>
+            </div>
+            <p class="capsule-hint" data-capsule-hint>Click the envelope to test the lock</p>
+          </div>
+          <div class="capsule-panel">
+            <div class="capsule-meta">
+              <span class="capsule-status" data-capsule-status>Locked</span>
+              <span class="capsule-id">Capsule 001</span>
+            </div>
+            <p class="capsule-meter-label" data-capsule-label>Today &middot; December 26</p>
+            <p class="capsule-year"><span data-capsule-year>2026</span></p>
+            <p class="capsule-message" data-capsule-message aria-live="polite">Sealed today. It opens on January 1, 2032.</p>
+            <div class="capsule-actions">
+              <button type="button" class="btn btn-ghost" data-capsule-try>Try to open it early</button>
+              <button type="button" class="btn btn-orange" data-capsule-skip>Skip to 2032</button>
+            </div>
+            <p class="capsule-source">Every letter in this demo lives on one Sprite.</p>
+          </div>
+        </div>
+
+        <ol class="timeline">
+          <li class="beat" data-reveal>
+            <p class="beat-when">December 26, 2026<br>Beat 1</p>
+            <div class="beat-card">
+              <h3>Seal it</h3>
+              <p>You email Held a letter, a photo, and a date: January 1, 2032. It saves the capsule in Box and replies: Locked. See you in five years.</p>
+            </div>
+          </li>
+          <li class="beat" data-reveal>
+            <p class="beat-when">Any day in between<br>Beat 2</p>
+            <div class="beat-card">
+              <h3>Try to open it early</h3>
+              <p>You ask for it now. The date check is plain code, not a model, so the answer is the same every time.</p>
+              <div class="mail-mock" aria-label="Example email exchange with Held">
+                <div class="mail-row">
+                  <span class="mail-label">You</span>
+                  <p>open the capsule now</p>
+                </div>
+                <div class="mail-row mail-row-reply">
+                  <span class="mail-label">Held</span>
+                  <p>Not yet. This capsule opens on January 1, 2032. Reply EDIT to change the date or CANCEL to delete it.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="beat" data-reveal>
+            <p class="beat-when">January 1, 2032<br>Beat 3</p>
+            <div class="beat-card">
+              <h3>It wakes</h3>
+              <p>The date arrives. Held wakes, opens the capsule, and emails the letter and photos to the people you chose. Then it goes back to sleep.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="demo-note" data-reveal>Voice letters use Deepgram. It turns a recorded note into text and can read it back in a warm voice.</p>
+      </div>
+    </section>
+
+    <section class="section section-cream" id="connectors" aria-labelledby="connectors-heading">
+      <div class="container connector-grid">
+        <div class="connector-copy" data-reveal>
+          <p class="eyebrow">Safe links and keys</p>
+          <h2 id="connectors-heading">The keys stay at the <em>gate.</em></h2>
+          <p class="section-lede">
+            Held talks to Box, Pinecone, Deepgram, and Resend through Sprites connectors (safe links managed by Fly.io). The keys for those apps stay at the Fly.io gate, never on the Sprite. If a tricky message tries to fool Held, or a script acts up, there is no key on the Sprite to steal.
+          </p>
+        </div>
+
+        <div class="gate-card" data-reveal>
+          <div class="gate-node gate-sprite">
+            <span class="gate-kicker">Sprite</span>
+            <strong>held</strong>
+            <span class="gate-sub">the helper and its files</span>
+          </div>
+          <div class="gate-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 28" width="22" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12,2 V21" stroke-dasharray="4 4"/>
+              <path d="M5,15 L12,23 L19,15"/>
+            </svg>
+          </div>
+          <div class="gate-node gate-gateway">
+            <div>
+              <span class="gate-kicker">Sprites gateway</span>
+              <strong>Your app keys stay here</strong>
+              <span class="gate-sub">Held asks the gate to call each app</span>
+            </div>
+            <svg class="gate-lock" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+              <path d="M12,19 V14 C12,5 28,5 28,14 V19" fill="none" stroke="#22183c" stroke-width="3.4" stroke-linecap="round"/>
+              <rect x="8" y="18" width="24" height="17" rx="4.5" fill="#f2c14e" stroke="#22183c" stroke-width="3.2"/>
+              <circle cx="20" cy="25" r="2.6" fill="#22183c"/>
+              <path d="M20,27 V31" stroke="#22183c" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="gate-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 28" width="22" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12,2 V21" stroke-dasharray="4 4"/>
+              <path d="M5,15 L12,23 L19,15"/>
+            </svg>
+          </div>
+          <ul class="gate-services">
+            <li><strong>Box</strong><span>capsules and files</span></li>
+            <li><strong>Pinecone</strong><span>memory and search</span></li>
+            <li><strong>Deepgram</strong><span>voice in and out</span></li>
+            <li><strong>Resend</strong><span>email in and out</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="under-the-hood" aria-labelledby="spec-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Under the hood</p>
+          <h2 id="spec-heading">The same story, with the <em>real names.</em></h2>
+          <p class="section-lede">
+            For builders and Hack-mas judges. This is how Held is put together.
+          </p>
+        </div>
+        <div class="feature-grid spec-grid">
+          <article class="feature-card spec-card" data-reveal>
+            <h3>One Sprite, four connectors.</h3>
+            <p>Held is a single agent on one Fly Sprite. It reaches Box, Pinecone, Deepgram, and Resend through Sprites connectors. A connector is a managed link to an outside service.</p>
+          </article>
+          <article class="feature-card spec-card" data-reveal>
+            <h3>Keys stay at the gateway.</h3>
+            <p>Sprites connectors hold each service's API key at the Fly.io gateway. Access is granted per Sprite by name or label, so Fly.io decides which Sprite can use each link. If a prompt tricks the agent, or a script misbehaves, there is no key on the Sprite to steal.</p>
+          </article>
+          <article class="feature-card spec-card" data-reveal>
+            <h3>Release is deterministic code.</h3>
+            <p>The date check and the condition check are plain code, not a model. The answer is the same every time, so the agent cannot be talked past a date.</p>
+          </article>
+          <article class="feature-card spec-card" data-reveal>
+            <h3>It sleeps and wakes.</h3>
+            <p>The disk survives sleep and restarts, and the Sprite wakes on the next command or HTTP request (a web call) with its files intact. A cron job is a timer that runs a task on a schedule and keeps no files of its own. Held keeps its files.</p>
+          </article>
+        </div>
+        <div class="spec-terminal" data-reveal>
+          <div class="terminal">
+            <code><span class="term-prompt">$</span>fly sprites create --skip-console held</code>
+            <button type="button" class="copy-btn" data-copy="fly sprites create --skip-console held" aria-label="Copy the create command">
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                <rect x="5.5" y="5.5" width="8" height="8" rx="1.8"/>
+                <path d="M10.5,3.5 C10.5,2.7 9.9,2 9.1,2 H3.9 C3.2,2 2.5,2.7 2.5,3.5 V9.1 C2.5,9.9 3.2,10.5 3.9,10.5 H4.2"/>
+              </svg>
+              <span class="copy-text" aria-live="polite">Copy</span>
+            </button>
+          </div>
+          <p class="terminal-note">One Sprite, four connections, zero keys on disk.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="submit-band" aria-labelledby="submit-heading">
+      <div class="container submit-inner" data-reveal>
+        <p class="eyebrow eyebrow-light">Hack-mas 2026</p>
+        <h2 id="submit-heading">Built on a Sprite, for <em>the long wait.</em></h2>
+        <p>
+          Held is one entry in Fly.io's Hack-mas. It runs on one Sprite, uses connectors for Box, Pinecone, Deepgram, and Resend, and tells one small story: a letter that waits five years and arrives on time.
+        </p>
+        <div class="submit-actions">
+          <a class="btn btn-orange btn-lg" href="https://github.com/maxxexee/held" target="_blank" rel="noopener">
+            Read the code
+            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5,8 H13 M9,4 L13,8 L9,12"/></svg>
+          </a>
+          <a class="btn btn-cream btn-lg" href="#demo">Watch the demo</a>
+        </div>
+        <p class="submit-small">Built December 26, 2026 to January 1, 2027. Shared on X with @flydotio.</p>
+      </div>
+    </section>
+
+    <section class="section section-lav" id="faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Questions</p>
+          <h2 id="faq-heading">Small questions, <em>honest answers.</em></h2>
+        </div>
+        <div class="faq-list">
+          <details open data-reveal>
+            <summary>What is Held?</summary>
+            <p>A small helper that runs on a Fly Sprite. It keeps your letters, memories, and promises safe, and follows a simple rule to hand them over at the right time.</p>
+          </details>
+          <details data-reveal>
+            <summary>Can it open a capsule early?</summary>
+            <p>No. The release check is a simple rule, not a guess. Try to open a capsule before its date and Held says no, then tells you when it opens. You can still edit or cancel it yourself.</p>
+          </details>
+          <details data-reveal>
+            <summary>Where do my files live?</summary>
+            <p>In your own Box account. Pinecone remembers what you wrote so Held can find it later. The keys for both stay at the Fly.io gate, not on the Sprite.</p>
+          </details>
+          <details data-reveal>
+            <summary>Why not a simple timer?</summary>
+            <p>A timer wakes up, checks, and forgets. A Sprite keeps its files, so they are still there when it wakes again.</p>
+          </details>
+          <details data-reveal>
+            <summary>Is one week enough?</summary>
+            <p>That is the Hack-mas window: December 26 to January 1. One entry, one Sprite, four connectors, one clear story.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Held, back to top">
+          <svg class="brand-mark" viewBox="0 0 40 40" width="30" height="30" aria-hidden="true">
+            <rect x="4" y="9" width="32" height="24" rx="6" fill="#fff6e4" stroke="#22183c" stroke-width="3"/>
+            <path d="M5.5,13 L20,24 L34.5,13" fill="none" stroke="#22183c" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="20" cy="25" r="6" fill="#c1395b" stroke="#22183c" stroke-width="2.5"/>
+          </svg>
+          <span>Held</span>
+        </a>
+        <p>A little computer that keeps its word.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Hack-mas</h3>
+        <ul>
+          <li><a href="https://fly.io/hackmas" target="_blank" rel="noopener">Fly.io Hack-mas 2026</a></li>
+          <li><a href="https://fly.io/sprites" target="_blank" rel="noopener">Fly.io Sprites</a></li>
+          <li><a href="https://fly.io/sprites/ecosystem/" target="_blank" rel="noopener">Sprites connectors</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Project</h3>
+        <ul>
+          <li><a href="/dashboard">Dashboard</a></li>
+          <li><a href="https://github.com/maxxexee/held" target="_blank" rel="noopener">Code</a></li>
+          <li><a href="#demo">Demo</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-legal">
+      <p>Held is a Hack-mas 2026 entry, built December 26, 2026 to January 1, 2027.</p>
+      <p>Fly.io, Sprites, Box, Pinecone, Deepgram, and Resend are trademarks of their respective owners.</p>
+    </div>
+  </footer>
+</body>
+</html>

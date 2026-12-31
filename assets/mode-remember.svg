@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="remember-title">
+  <title id="remember-title">An open family photo album beside a bowl of soup, a striped mug, and a recipe card</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .steam { animation: steam-rise 3.6s ease-in-out infinite; }
+      .steam-2 { animation-delay: -1.3s; }
+      .bowl { animation: bowl-bob 5.2s ease-in-out infinite; }
+      .mug { animation: mug-bob 4.8s ease-in-out infinite; }
+      .card { animation: card-sway 4.6s ease-in-out infinite; }
+      .snow { animation: snow-fall var(--d, 11s) linear infinite; animation-delay: var(--delay, 0s); }
+    }
+    @keyframes steam-rise { 0%, 100% { opacity: 0.55; transform: translateY(0); } 50% { opacity: 0.2; transform: translateY(-6px); } }
+    @keyframes bowl-bob { 50% { transform: translateY(-2px); } }
+    @keyframes mug-bob { 50% { transform: translateY(-2px); } }
+    @keyframes card-sway { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(2.5deg); } }
+    @keyframes snow-fall { 0% { transform: translateY(-24px); opacity: 0; } 12% { opacity: 0.9; } 85% { opacity: 0.9; } 100% { transform: translateY(70px); opacity: 0; } }
+  </style>
+  <defs>
+    <filter id="ink" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="9" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#e4e8ff"/>
+      <stop offset="1" stop-color="#b7c0fb"/>
+    </linearGradient>
+    <clipPath id="mugClip">
+      <rect x="352" y="92" width="56" height="60" rx="10"/>
+    </clipPath>
+  </defs>
+  <rect width="480" height="360" fill="url(#sky)"/>
+  <g filter="url(#ink)">
+    <path d="M0,304 C80,292 150,306 240,310 C330,314 400,298 480,304 L480,360 L0,360 Z" fill="#fbfaff" stroke="#22183c" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- album -->
+    <g>
+      <rect x="92" y="170" width="296" height="152" rx="14" fill="#9a2547" stroke="#22183c" stroke-width="6"/>
+      <path d="M240,174 V318" stroke="#22183c" stroke-width="5"/>
+      <rect x="106" y="182" width="122" height="126" rx="6" fill="#fff6e4" stroke="#22183c" stroke-width="5"/>
+      <rect x="252" y="182" width="122" height="126" rx="6" fill="#fff6e4" stroke="#22183c" stroke-width="5"/>
+      <!-- left photo: snowy mountains -->
+      <g>
+        <rect x="120" y="196" width="94" height="62" fill="#cfd6ff" stroke="#22183c" stroke-width="4"/>
+        <circle cx="194" cy="212" r="9" fill="#ffd166"/>
+        <path d="M120,244 L148,214 L166,234 L180,222 L214,252 V258 H120 Z" fill="#357457" stroke="#22183c" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M148,214 L158,226 L146,228 Z" fill="#fbfaff"/>
+      </g>
+      <path d="M120,276 H188 M120,290 H168" stroke="#22183c" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+      <!-- right photo: little cabin -->
+      <g>
+        <rect x="266" y="196" width="94" height="62" fill="#cfd6ff" stroke="#22183c" stroke-width="4"/>
+        <rect x="292" y="228" width="44" height="30" fill="#f1ddba" stroke="#22183c" stroke-width="4"/>
+        <path d="M284,230 L314,206 L344,230 Z" fill="#fbfaff" stroke="#22183c" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="306" y="238" width="14" height="14" fill="#ffbe5c" stroke="#22183c" stroke-width="3.5"/>
+        <circle cx="280" cy="208" r="3" fill="#fff"/><circle cx="350" cy="216" r="3" fill="#fff"/>
+      </g>
+      <path d="M266,276 H334 M266,290 H314" stroke="#22183c" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+    </g>
+  </g>
+
+  <!-- bowl of soup -->
+  <g class="bowl">
+    <path class="steam" d="M82,110 C80,98 98,92 92,76 M112,108 C110,96 128,90 122,74" fill="none" stroke="#22183c" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+    <ellipse cx="112" cy="124" rx="56" ry="16" fill="#f6a24a" stroke="#22183c" stroke-width="5"/>
+    <circle cx="96" cy="122" r="4" fill="#2f6b4f"/><circle cx="126" cy="128" r="3.5" fill="#2f6b4f"/><circle cx="142" cy="120" r="3" fill="#fff6e4"/>
+    <path d="M56,126 C58,170 166,170 168,126 Z" fill="#fff6e4" stroke="#22183c" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M70,150 Q112,162 154,150" fill="none" stroke="#b7c0fb" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+  </g>
+
+  <!-- striped mug -->
+  <g class="mug">
+    <path d="M408,112 C432,112 432,144 408,144" fill="none" stroke="#22183c" stroke-width="5"/>
+    <rect x="352" y="92" width="56" height="60" rx="10" fill="#fff6e4" stroke="#22183c" stroke-width="5"/>
+    <g clip-path="url(#mugClip)" stroke="#c93a5c" stroke-width="8">
+      <path d="M344,112 H416 M344,134 H416"/>
+    </g>
+    <rect x="352" y="92" width="56" height="60" rx="10" fill="none" stroke="#22183c" stroke-width="5"/>
+    <path class="steam steam-2" d="M368,82 C362,70 378,62 370,48 M390,82 C384,70 400,62 392,48" fill="none" stroke="#22183c" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+  </g>
+
+  <!-- recipe card -->
+  <g class="card">
+    <g transform="rotate(-7 62 256)">
+      <rect x="26" y="212" width="74" height="92" rx="6" fill="#fff6e4" stroke="#22183c" stroke-width="5"/>
+      <path d="M38,234 H86 M38,250 H86 M38,266 H74" stroke="#22183c" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+      <path d="M62,288 C62,288 50,280 50,273 C50,268 55,266 58,269 L62,273 L66,269 C69,266 74,268 74,273 C74,280 62,288 62,288 Z" fill="#c1395b" stroke="#22183c" stroke-width="3.5" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- snowflakes -->
+  <g fill="#ffffff" opacity=".9">
+    <circle class="snow" style="--d:10s;--delay:-3s" cx="44" cy="60" r="4"/>
+    <circle class="snow" style="--d:12s;--delay:-6s" cx="232" cy="58" r="3"/>
+    <circle class="snow" style="--d:9s;--delay:-2s" cx="308" cy="112" r="3.5"/>
+    <circle class="snow" style="--d:13s;--delay:-7s" cx="448" cy="64" r="4"/>
+    <circle class="snow" style="--d:11s;--delay:-4s" cx="52" cy="180" r="3"/>
+    <circle class="snow" style="--d:10s;--delay:-1s" cx="448" cy="228" r="3"/>
+  </g>
+</svg>

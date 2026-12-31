@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="settle-title">
+  <title id="settle-title">A crimson pouch with a gold coin in front of a balance scale</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .scale { animation: scale-rock 5.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+      .spark { animation: spark-twinkle 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .spark-2 { animation-delay: -0.8s; }
+      .spark-3 { animation-delay: -1.5s; }
+      .spark-4 { animation-delay: -0.4s; }
+      .snow { animation: snow-fall var(--d, 12s) linear infinite; animation-delay: var(--delay, 0s); }
+    }
+    @keyframes scale-rock { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(-1.4deg); } 70% { transform: rotate(1.4deg); } }
+    @keyframes spark-twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.72); } }
+    @keyframes snow-fall { 0% { transform: translateY(-24px); opacity: 0; } 12% { opacity: 0.9; } 85% { opacity: 0.9; } 100% { transform: translateY(74px); opacity: 0; } }
+  </style>
+  <defs>
+    <filter id="ink" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="14" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#e4e8ff"/>
+      <stop offset="1" stop-color="#b7c0fb"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="360" fill="url(#sky)"/>
+  <g filter="url(#ink)">
+    <path d="M0,302 C80,290 150,306 240,310 C330,314 400,298 480,304 L480,360 L0,360 Z" fill="#fbfaff" stroke="#22183c" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- balance scale -->
+  <g class="scale">
+    <ellipse cx="240" cy="300" rx="64" ry="13" fill="#fbfaff" stroke="#22183c" stroke-width="5"/>
+    <rect x="232" y="112" width="16" height="184" fill="#6b72d4" stroke="#22183c" stroke-width="5"/>
+    <circle cx="240" cy="102" r="12" fill="#f2c14e" stroke="#22183c" stroke-width="5"/>
+    <path d="M126,122 L354,136" stroke="#22183c" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="240" cy="129" r="9" fill="#fff6e4" stroke="#22183c" stroke-width="5"/>
+    <!-- left pan -->
+    <path d="M128,122 V170 M96,174 H160" stroke="#22183c" stroke-width="4" stroke-linecap="round"/>
+    <path d="M128,122 L98,174 M128,122 L158,174" stroke="#22183c" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M92,174 H164 C162,194 148,202 128,202 C108,202 94,194 92,174 Z" fill="#fff6e4" stroke="#22183c" stroke-width="5" stroke-linejoin="round"/>
+    <!-- right pan -->
+    <path d="M352,136 V190 M320,194 H384" stroke="#22183c" stroke-width="4" stroke-linecap="round"/>
+    <path d="M352,136 L322,194 M352,136 L382,194" stroke="#22183c" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M316,194 H388 C386,214 372,222 352,222 C332,222 318,214 316,194 Z" fill="#fff6e4" stroke="#22183c" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- coin peeking behind pouch -->
+  <g>
+    <circle cx="294" cy="228" r="24" fill="#f2c14e" stroke="#22183c" stroke-width="5"/>
+    <circle cx="294" cy="228" r="14" fill="none" stroke="#22183c" stroke-width="3.5" opacity=".6"/>
+    <path d="M294,220 L297,226 L303,227 L299,232 L300,238 L294,235 L288,238 L289,232 L285,227 L291,226 Z" fill="#fff6e4" stroke="#22183c" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+
+  <!-- crimson pouch -->
+  <g>
+    <path d="M210,238 C188,254 174,282 184,308 C194,324 286,324 296,308 C306,282 292,254 270,238 Z" fill="#a82a4d" stroke="#22183c" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M204,286 C220,296 260,296 278,286" fill="none" stroke="#22183c" stroke-width="4" opacity=".35"/>
+    <rect x="206" y="224" width="68" height="18" rx="7" fill="#8f2142" stroke="#22183c" stroke-width="5"/>
+    <path d="M206,238 C192,236 182,242 180,250 C194,252 204,248 210,242" fill="#f2c14e" stroke="#22183c" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M274,238 C290,240 300,248 302,256 C288,256 276,252 270,244" fill="#f2c14e" stroke="#22183c" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="240" cy="244" r="8" fill="#f2c14e" stroke="#22183c" stroke-width="4"/>
+  </g>
+
+  <!-- sparkles -->
+  <g stroke="#f2c14e" stroke-width="4" stroke-linecap="round">
+    <path class="spark spark-1" d="M64,96 V112 M56,104 H72"/>
+    <path class="spark spark-2" d="M428,86 V102 M420,94 H436"/>
+    <path class="spark spark-3" d="M420,258 V270 M414,264 H426"/>
+    <path class="spark spark-4" d="M50,262 V274 M44,268 H56"/>
+  </g>
+
+  <!-- snowflakes -->
+  <g fill="#ffffff" opacity=".9">
+    <circle class="snow" style="--d:11s;--delay:-2s" cx="170" cy="52" r="4"/>
+    <circle class="snow" style="--d:13s;--delay:-6s" cx="280" cy="66" r="3"/>
+    <circle class="snow" style="--d:9s;--delay:-3s" cx="356" cy="88" r="3.5"/>
+    <circle class="snow" style="--d:12s;--delay:-7s" cx="92" cy="154" r="3"/>
+    <circle class="snow" style="--d:10s;--delay:-1s" cx="452" cy="158" r="3.5"/>
+    <circle class="snow" style="--d:14s;--delay:-5s" cx="372" cy="272" r="3"/>
+  </g>
+</svg>

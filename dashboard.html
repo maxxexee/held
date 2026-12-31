@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Held dashboard</title>
+  <meta name="description" content="Your Held dashboard: letters, memories, and promises on one Fly Sprite.">
+  <meta name="theme-color" content="#d8e3ff">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Fricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <script type="module" src="dashboard.js"></script>
+</head>
+<body class="dash-body">
+  <a class="skip-link" href="#dash-main">Skip to content</a>
+
+  <header class="site-header dash-header">
+    <div class="dash-container dash-header-inner">
+      <a class="brand" href="/" aria-label="Held home">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+          <rect x="4" y="9" width="32" height="24" rx="6" fill="#fff6e4" stroke="#22183c" stroke-width="3"/>
+          <path d="M5.5,13 L20,24 L34.5,13" fill="none" stroke="#22183c" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="20" cy="25" r="6" fill="#c1395b" stroke="#22183c" stroke-width="2.5"/>
+        </svg>
+        <span>Held</span>
+      </a>
+      <span class="dash-crumb">Dashboard</span>
+      <div class="dash-header-actions">
+        <a class="dash-link" href="/">Back to site</a>
+        <button class="btn btn-ghost btn-small" id="logout-button" type="button" hidden>Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="dash-main" class="dash-main">
+    <section class="dash-login" id="login-view" aria-labelledby="login-heading">
+      <div class="dash-login-card">
+        <div class="dash-login-copy">
+          <p class="eyebrow">Owner access</p>
+          <h1 id="login-heading">Welcome back to <em>Held.</em></h1>
+          <p class="dash-lede">Sign in to see what is held, what was released, and what opens next.</p>
+          <form class="dash-form" id="login-form">
+            <label class="dash-label" for="login-password">Password</label>
+            <input class="dash-input" id="login-password" name="password" type="password" autocomplete="current-password" required>
+            <p class="dash-error" id="login-error" role="alert"></p>
+            <button class="btn btn-orange btn-lg" id="login-submit" type="submit">Sign in</button>
+          </form>
+          <p class="dash-fine">One owner password. App keys stay at the Fly.io gate.</p>
+        </div>
+        <div class="dash-login-art" aria-hidden="true">
+          <img src="assets/mode-send-later.svg" width="480" height="360" alt="">
+          <p class="dash-art-note">Letters wait. Dates decide.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="dash-app dash-container" id="app-view" hidden>
+      <section class="dash-hero" aria-labelledby="dash-heading">
+        <div>
+          <p class="eyebrow">Your Sprite</p>
+          <h1 id="dash-heading">Everything you are <em>holding.</em></h1>
+          <p class="dash-tick" id="last-tick">Checking the last tick...</p>
+          <p class="dash-failure" id="failure-line" role="alert" hidden></p>
+        </div>
+        <p class="dash-now" id="dash-now"></p>
+      </section>
+
+      <section class="dash-stats" aria-label="Summary">
+        <article class="dash-stat dash-stat-held">
+          <span class="dash-stat-label">Held</span>
+          <strong id="stat-held">0</strong>
+          <span class="dash-stat-sub">Waiting for their day.</span>
+        </article>
+        <article class="dash-stat dash-stat-released">
+          <span class="dash-stat-label">Released</span>
+          <strong id="stat-released">0</strong>
+          <span class="dash-stat-sub">Delivered by email.</span>
+        </article>
+        <article class="dash-stat dash-stat-cancelled">
+          <span class="dash-stat-label">Cancelled</span>
+          <strong id="stat-cancelled">0</strong>
+          <span class="dash-stat-sub">Stopped before the date.</span>
+        </article>
+        <article class="dash-stat dash-stat-next">
+          <span class="dash-stat-label">Next opening</span>
+          <strong class="dash-stat-date" id="stat-next">None</strong>
+          <span class="dash-stat-sub" id="stat-next-label">Nothing is waiting on a date.</span>
+        </article>
+      </section>
+
+      <div class="dash-grid">
+        <section class="dash-panel dash-capsules" aria-labelledby="capsules-heading">
+          <div class="dash-panel-head">
+            <div>
+              <p class="eyebrow">Capsules</p>
+              <h2 id="capsules-heading">Letters and promises</h2>
+            </div>
+            <button class="btn btn-orange btn-small" id="new-capsule-button" type="button">New capsule</button>
+          </div>
+          <p class="dash-banner" id="capsule-banner" role="status" hidden></p>
+          <ul class="dash-capsule-list" id="capsule-list"></ul>
+          <p class="dash-empty" id="capsule-empty" hidden>No capsules yet. Seal your first letter.</p>
+        </section>
+
+        <div class="dash-side">
+          <section class="dash-panel dash-ask" aria-labelledby="ask-heading">
+            <p class="eyebrow">Remember</p>
+            <h2 id="ask-heading">Ask your memories</h2>
+            <form class="dash-form" id="ask-form">
+              <label class="dash-label" for="ask-question">Question</label>
+              <input class="dash-input" id="ask-question" name="question" type="text" maxlength="1000" placeholder="What is in Grandma soup?" autocomplete="off" required>
+              <p class="dash-error" id="ask-error" role="alert"></p>
+              <button class="btn btn-orange btn-small" id="ask-submit" type="submit">Ask</button>
+            </form>
+            <div class="dash-answer" id="answer-box" role="status" hidden>
+              <p class="dash-answer-text" id="answer-text"></p>
+              <ul class="dash-sources" id="answer-sources"></ul>
+              <p class="dash-status" id="forget-status" role="status"></p>
+            </div>
+          </section>
+
+          <section class="dash-panel" aria-labelledby="remember-heading">
+            <p class="eyebrow">Keep forever</p>
+            <h2 id="remember-heading">Save a memory</h2>
+            <form class="dash-form" id="remember-form">
+              <label class="dash-label" for="memory-title">Title</label>
+              <input class="dash-input" id="memory-title" name="title" type="text" maxlength="200" placeholder="Grandma soup" required>
+              <label class="dash-label" for="memory-text">What to remember</label>
+              <textarea class="dash-input dash-textarea" id="memory-text" name="text" rows="4" maxlength="20000" placeholder="Simmer tomatoes, onion, and rosemary for an hour."></textarea>
+              <label class="dash-label" for="memory-file">File (optional)</label>
+              <input class="dash-file" id="memory-file" name="file" type="file">
+              <label class="dash-label" for="memory-audio">Audio note (optional)</label>
+              <input class="dash-file" id="memory-audio" name="audio" type="file" accept="audio/*">
+              <p class="dash-hint">Add text, a file, or an audio note. Each file can be up to 3 MB. Files go to Box and audio is transcribed. Text and the transcript go to search.</p>
+              <p class="dash-status" id="memory-status" role="status"></p>
+              <button class="btn btn-ghost btn-small" id="remember-submit" type="submit">Remember this</button>
+            </form>
+          </section>
+
+          <p class="dash-fine">Release is plain code, not a model. Files live in Box. Search lives in Pinecone. Forget removes a memory from search, not from Box.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <dialog class="dash-dialog" id="capsule-dialog" aria-labelledby="new-capsule-heading">
+    <form class="dash-form dash-dialog-form" id="capsule-form">
+      <div class="dash-dialog-head">
+        <div>
+          <p class="eyebrow">New capsule</p>
+          <h2 id="new-capsule-heading">Seal it until the day.</h2>
+        </div>
+        <button class="dash-close" type="button" data-dialog-close aria-label="Close">Close</button>
+      </div>
+      <fieldset class="dash-modes">
+        <legend class="dash-label">Rule</legend>
+        <label class="dash-mode">
+          <input type="radio" name="mode" value="send_later" checked>
+          <span><strong>Send later</strong><small>Email it on the date.</small></span>
+        </label>
+        <label class="dash-mode">
+          <input type="radio" name="mode" value="settle">
+          <span><strong>Settle</strong><small>Email it on the date only if the proof file is still in Box.</small></span>
+        </label>
+      </fieldset>
+      <label class="dash-label" for="capsule-subject">Subject</label>
+      <input class="dash-input" id="capsule-subject" name="subject" type="text" maxlength="200" placeholder="Open in 2032" required>
+      <label class="dash-label" for="capsule-opens">Opens on</label>
+      <input class="dash-input" id="capsule-opens" name="opensAt" type="datetime-local" step="1" required>
+      <p class="dash-hint">Your local time, down to the second. Held stores the moment in UTC.</p>
+      <label class="dash-label" for="capsule-body">Letter</label>
+      <textarea class="dash-input dash-textarea" id="capsule-body" name="body" rows="5" maxlength="20000" placeholder="Dear future," required></textarea>
+      <label class="dash-label" id="capsule-file-label" for="capsule-file">Attachment (optional)</label>
+      <input class="dash-file" id="capsule-file" name="file" type="file">
+      <p class="dash-hint" id="capsule-file-hint">One file, up to 3 MB. It is stored in Box and sent with the letter.</p>
+      <p class="dash-error" id="capsule-error" role="alert"></p>
+      <div class="dash-dialog-actions">
+        <button class="btn btn-ghost btn-small" type="button" data-dialog-close>Cancel</button>
+        <button class="btn btn-orange" id="capsule-submit" type="submit">Seal capsule</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="dash-footer">
+    <div class="dash-container dash-footer-inner">
+      <span>Held on one Fly Sprite. Release is plain code, not a model.</span>
+      <a href="/">Back to the site</a>
+    </div>
+  </footer>
+</body>
+</html>
