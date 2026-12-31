@@ -23,6 +23,8 @@ import { PineconeError } from "../providers/pinecone.js";
 import { ResendError } from "../providers/resend.js";
 import { parseFileInput, parseNewCapsule, textField } from "./validation.js";
 import { buildOverview, capsuleSummary } from "./overview.js";
+import { DemoError } from "./demo.js";
+import { handleDemoRequest } from "./demo-routes.js";
 
 const MAX_TITLE_LENGTH = 200;
 const MAX_TEXT_LENGTH = 20000;
@@ -57,6 +59,10 @@ function sendApiError(res, error, logger) {
   }
   if (error instanceof RuleError || error instanceof MemoryError) {
     sendJson(res, 400, { error: error.message });
+    return true;
+  }
+  if (error instanceof DemoError) {
+    sendJson(res, error.status, { error: error.message });
     return true;
   }
   if (isUpstream(error)) {
@@ -208,6 +214,10 @@ const AUTH_ROUTES = new Map([
 ]);
 
 async function dispatch(ctx, req, res, url) {
+  if (url.pathname.startsWith("/api/demo/")) {
+    await handleDemoRequest(ctx, req, res, url);
+    return;
+  }
   const key = `${req.method} ${url.pathname}`;
   const openHandler = PUBLIC_ROUTES.get(key);
   if (openHandler) {

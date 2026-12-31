@@ -33,6 +33,11 @@ const PAGE_ROUTES = new Map([
   ["/dashboard.js", "/dashboard.js"],
   ["/dashboard-view.js", "/dashboard-view.js"],
   ["/dashboard-memory.js", "/dashboard-memory.js"],
+  ["/demo", "/demo.html"],
+  ["/demo/", "/demo.html"],
+  ["/demo.html", "/demo.html"],
+  ["/demo.css", "/demo.css"],
+  ["/demo.js", "/demo.js"],
   ["/favicon.ico", "/assets/favicon.svg"],
 ]);
 

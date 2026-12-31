@@ -9,6 +9,7 @@ import { createAuth, createLoginLimiter } from "./auth.js";
 import { HttpError, applySecurityHeaders, isSameOrigin, sendJson } from "./http.js";
 import { serveStatic } from "./static.js";
 import { createApi } from "./routes.js";
+import { createDemoService } from "./demo.js";
 
 function createRequestHandler({ handleApi, siteDir, logger }) {
   return async (req, res) => {
@@ -50,7 +51,8 @@ export function createHeldServer({ runtime, config, nowMs = Date.now, logger = c
   });
   const limiter = createLoginLimiter({ nowMs });
   const siteDir = resolve(config.dashboard.siteDir);
-  const handleApi = createApi({ runtime, auth, limiter, dataDir: config.dataDir, logger });
+  const demo = createDemoService({ resend: runtime.resend, clock: runtime.clock });
+  const handleApi = createApi({ runtime, auth, limiter, demo, dataDir: config.dataDir, logger });
   const server = createServer(createRequestHandler({ handleApi, siteDir, logger }));
   return { server, auth, limiter };
 }

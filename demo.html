@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Try Held - Judge demo</title>
+  <meta name="description" content="Try Held without a login. Sample capsules, memories, and release history in an isolated judge demo. Optional email delivery.">
+  <meta name="theme-color" content="#d8e3ff">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Fricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="demo.css">
+  <script type="module" src="demo.js"></script>
+</head>
+<body class="dash-body">
+  <a class="skip-link" href="#demo-main">Skip to content</a>
+
+  <header class="site-header dash-header">
+    <div class="dash-container dash-header-inner">
+      <a class="brand" href="/" aria-label="Held home">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+          <rect x="4" y="9" width="32" height="24" rx="6" fill="#fff6e4" stroke="#22183c" stroke-width="3"/>
+          <path d="M5.5,13 L20,24 L34.5,13" fill="none" stroke="#22183c" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="20" cy="25" r="6" fill="#c1395b" stroke="#22183c" stroke-width="2.5"/>
+        </svg>
+        <span>Held</span>
+      </a>
+      <span class="dash-crumb">Judge demo</span>
+      <div class="dash-header-actions">
+        <a class="dash-link" href="/">Back to site</a>
+        <a class="btn btn-ghost btn-small" href="/dashboard">Owner sign in</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="demo-main" class="dash-main">
+    <div class="dash-app dash-container">
+      <p class="demo-notice" role="note">
+        <strong>Judge demo.</strong> Sample data only. Actions here run in your own sandbox and never touch the owner dashboard or real capsules. Add your email only if you want the demo letter delivered to you.
+      </p>
+
+      <section class="dash-hero demo-hero" aria-labelledby="demo-heading">
+        <div>
+          <p class="eyebrow">Try Held</p>
+          <h1 id="demo-heading">Seal it. Test the lock. <em>Get it by email.</em></h1>
+          <p class="dash-tick" id="demo-last-tick">Loading the demo sandbox...</p>
+        </div>
+        <p class="dash-now" id="demo-now"></p>
+      </section>
+
+      <ol class="demo-steps" aria-label="Demo steps">
+        <li><strong>1. Try to open early.</strong><span>Ask for a capsule held until 2032. Plain code says no.</span></li>
+        <li><strong>2. Ask a memory.</strong><span>Search seeded notes like Grandma soup.</span></li>
+        <li><strong>3. Write a capsule.</strong><span>Open it now or in one minute. Add an email to receive it.</span></li>
+      </ol>
+
+      <section class="dash-stats" aria-label="Demo summary">
+        <article class="dash-stat dash-stat-held">
+          <span class="dash-stat-label">Held</span>
+          <strong id="demo-stat-held">0</strong>
+          <span class="dash-stat-sub">Waiting for their day.</span>
+        </article>
+        <article class="dash-stat dash-stat-released">
+          <span class="dash-stat-label">Released</span>
+          <strong id="demo-stat-released">0</strong>
+          <span class="dash-stat-sub">Opened by rule.</span>
+        </article>
+        <article class="dash-stat dash-stat-cancelled">
+          <span class="dash-stat-label">Cancelled</span>
+          <strong id="demo-stat-cancelled">0</strong>
+          <span class="dash-stat-sub">Stopped before the date.</span>
+        </article>
+        <article class="dash-stat dash-stat-next">
+          <span class="dash-stat-label">Next opening</span>
+          <strong class="dash-stat-date" id="demo-stat-next">None</strong>
+          <span class="dash-stat-sub" id="demo-stat-next-label">Nothing is waiting on a date.</span>
+        </article>
+      </section>
+
+      <div class="dash-grid">
+        <section class="dash-panel dash-capsules" aria-labelledby="demo-capsules-heading">
+          <div class="dash-panel-head">
+            <div>
+              <p class="eyebrow">Capsules</p>
+              <h2 id="demo-capsules-heading">Letters and promises</h2>
+            </div>
+            <span class="demo-chip">Sample + yours</span>
+          </div>
+          <p class="dash-banner" id="demo-result" role="status" hidden></p>
+          <ul class="dash-capsule-list" id="demo-capsule-list"></ul>
+        </section>
+
+        <div class="dash-side">
+          <section class="dash-panel dash-ask" aria-labelledby="demo-ask-heading">
+            <p class="eyebrow">Remember</p>
+            <h2 id="demo-ask-heading">Ask seeded memories</h2>
+            <form class="dash-form" id="demo-ask-form">
+              <label class="dash-label" for="demo-ask-question">Question</label>
+              <input class="dash-input" id="demo-ask-question" name="question" type="text" maxlength="500" placeholder="What is in Grandma soup?" autocomplete="off" required>
+              <div class="demo-examples" aria-label="Example questions">
+                <button type="button" class="demo-example" data-demo-question="What is in Grandma soup?">Grandma soup</button>
+                <button type="button" class="demo-example" data-demo-question="What did I promise the neighbor?">The promise</button>
+              </div>
+              <p class="dash-error" id="demo-ask-error" role="alert"></p>
+              <button class="btn btn-orange btn-small" id="demo-ask-submit" type="submit">Ask</button>
+            </form>
+            <div class="dash-answer" id="demo-answer-box" role="status" hidden>
+              <p class="dash-answer-text" id="demo-answer-text"></p>
+              <ul class="dash-sources" id="demo-answer-sources"></ul>
+            </div>
+            <p class="dash-fine">Sample search runs on the seeded records shown below. The live dashboard uses Pinecone.</p>
+            <ul class="demo-memory-list" id="demo-memory-list"></ul>
+          </section>
+
+          <section class="dash-panel" aria-labelledby="demo-create-heading">
+            <p class="eyebrow">Write a demo capsule</p>
+            <h2 id="demo-create-heading">Seal it. Then test the lock.</h2>
+            <form class="dash-form" id="demo-create-form">
+              <label class="dash-label" for="demo-subject">Subject</label>
+              <input class="dash-input" id="demo-subject" name="subject" type="text" maxlength="120" value="Dear me," required>
+              <label class="dash-label" for="demo-body">Letter</label>
+              <textarea class="dash-input dash-textarea" id="demo-body" name="body" rows="4" maxlength="2000" placeholder="We survived 2026. Write a short note to test delivery." required></textarea>
+              <label class="dash-label" for="demo-email">Email me a copy (optional)</label>
+              <input class="dash-input" id="demo-email" name="email" type="email" maxlength="254" placeholder="you@example.com" autocomplete="email">
+              <p class="dash-hint">Leave it blank to open the capsule in the demo inbox only. The address is used for this letter and never shown in the demo.</p>
+              <fieldset class="demo-when">
+                <legend class="dash-label">When does it open?</legend>
+                <label class="demo-radio">
+                  <input type="radio" name="when" value="now" checked>
+                  <span><strong>Open now</strong><small>Send it at once.</small></span>
+                </label>
+                <label class="demo-radio">
+                  <input type="radio" name="when" value="minute">
+                  <span><strong>Open in 1 minute</strong><small>Try to open it early while it waits. Keep this page open.</small></span>
+                </label>
+              </fieldset>
+              <p class="dash-error" id="demo-create-error" role="alert"></p>
+              <p class="dash-status" id="demo-create-status" role="status"></p>
+              <button class="btn btn-orange" id="demo-create-submit" type="submit">Seal demo capsule</button>
+            </form>
+          </section>
+
+          <section class="dash-panel" aria-labelledby="demo-history-heading">
+            <p class="eyebrow">Release history</p>
+            <h2 id="demo-history-heading">Checks and failures</h2>
+            <ul class="demo-history" id="demo-history"></ul>
+            <p class="dash-fine">Sample history. If a real send fails, the capsule stays held and the next check tries again.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="dash-footer">
+    <div class="dash-container dash-footer-inner">
+      <span>Held judge demo. Release is plain code, not a model. No owner data here.</span>
+      <a href="/">Back to the site</a>
+    </div>
+  </footer>
+</body>
+</html>

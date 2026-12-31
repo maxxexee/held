@@ -69,7 +69,7 @@ export async function remember(deps, input) {
   return { id, title, text, boxFileIds, indexed, fileCount: uploads.length };
 }
 
-function formatAnswer(matches) {
+export function formatAnswer(matches) {
   if (matches.length === 0) return "I could not find anything about that yet.";
   const top = matches[0];
   const title = top.title ? `${top.title}: ` : "";

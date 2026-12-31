@@ -40,6 +40,9 @@ export async function setup(t, runtimeOverrides = {}) {
   writeFileSync(join(siteDir, "dashboard.js"), "globalThis.held = 1;");
   writeFileSync(join(siteDir, "dashboard-view.js"), "export const held = 1;");
   writeFileSync(join(siteDir, "dashboard-memory.js"), "export const held = 1;");
+  writeFileSync(join(siteDir, "demo.html"), "<!doctype html><title>Held judge demo</title>");
+  writeFileSync(join(siteDir, "demo.css"), "body{}");
+  writeFileSync(join(siteDir, "demo.js"), "globalThis.heldDemo = 1;");
   writeFileSync(join(siteDir, "secret.txt"), "secret");
   writeFileSync(join(siteDir, "assets", "favicon.svg"), "<svg></svg>");
   const runtime = fakeRuntime(runtimeOverrides);

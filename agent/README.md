@@ -106,6 +106,25 @@ The server tests start a real HTTP listener with fake providers.
 - `src/demo.js`: fixed-clock demo with in-memory Box and Resend.
 - `src/web/`: dashboard server (`server.js`, `routes.js`, `auth.js`, `http.js`,
   `static.js`, `validation.js`, `overview.js`, `ticker.js`) and `bin/held-web.js`.
+- `src/web/demo.js`, `src/web/demo-sessions.js`, `src/web/demo-actions.js`,
+  `src/web/demo-state.js`, `src/web/demo-seed.js`, `src/web/demo-routes.js`: public
+  judge demo service, sessions, actions, read model, seed data, and routes.
+
+## Judge demo
+
+The web server also serves `/demo`, a public sandbox with no login. Each
+visitor gets an in-memory session seeded with sample capsules, memories,
+release history, and one failure example. Demo actions use the real rule
+functions (`parseRule`, `dateReady`, `denyMessage`), but they never read or
+write the owner store. A judge can try an early open, ask seeded memories, and
+create a demo capsule that opens now or in one minute. If the judge adds an
+email, the demo sends the letter through the real Resend provider and never
+returns that address in state. Each visitor can make five capsules; email
+sends are capped at three per hour per visitor. Sessions expire after two
+hours or a server restart. Routes: `GET /api/demo/state`, `POST /api/demo/capsules`,
+`POST /api/demo/capsules/:id/open`, `POST /api/demo/capsules/:id/cancel`, and
+`POST /api/demo/ask`. The demo cookie only picks a sandbox session and grants
+no owner access.
 
 ## Rules and safety
 

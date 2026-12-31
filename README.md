@@ -5,6 +5,7 @@ and releases them at the right moment by plain-code rules. Built for Fly.io
 Hack-mas 2026.
 
 - Live landing page: https://held-cajky.sprites.app
+- Judge demo (no login): https://held-cajky.sprites.app/demo
 - Owner dashboard: https://held-cajky.sprites.app/dashboard
 - Demo video (40 s): https://github.com/maxxexee/held/releases/download/demo-v1/held-demo.mp4
 - Code: https://github.com/maxxexee/held
@@ -75,12 +76,19 @@ key to leak.
 
 - **Landing page** (`/`): story, modes, interactive capsule widget, and
   build notes. Public, no login.
+- **Judge demo** (`/demo`): public, no login. Each visitor gets an isolated
+  sandbox with seeded capsules, memories, release history, and a failure
+  example. Try an early open, ask a seeded memory, or write a demo capsule
+  that opens now or in one minute. An optional email sends the demo letter
+  through Resend. It never touches the owner store.
 - **Owner dashboard** (`/dashboard`): one owner password and a signed session
   cookie. Create, cancel, or try to open capsules; ask, remember, and forget
   memories; see release status and failures. It refreshes every 5 seconds.
 - **CLI** (`agent/bin/held.js`): send-later, settle, remember, ask, forget,
   open, edit, cancel, export, tick, list, and demo. Full command list in
   `agent/README.md`.
+
+![Judge demo](assets/screenshots/demo.png)
 
 ![Interactive capsule demo on the landing page](assets/screenshots/landing-demo.png)
 
@@ -93,7 +101,8 @@ key to leak.
 | Live on a Sprite | https://held-cajky.sprites.app serves the landing page from Sprite `held` |
 | Capsules release through real services | The owner dashboard on December 31, 2026 showed 3 released capsules, 2 capsules held until 2032 (one settle capsule with a Box proof file), and 1 cancelled capsule. The owner inbox received the released letter |
 | Release check runs on schedule | Sprite log line: `Tick 2026-12-31T10:35:02.857Z: 1 released, 2 waiting, 0 failed.` |
-| Tests pass | `cd agent && node --test`: 121 tests, 121 pass, 0 fail (ran December 31, 2026) |
+| Judge demo works without login | `/demo` serves seeded capsules, memories, and release history. Early open returns the real refusal. A demo capsule opens in the demo inbox or sends to an optional email through Resend. Covered by `agent/test/demo.test.js` |
+| Tests pass | `cd agent && node --test`: 129 tests, 129 pass, 0 fail (ran December 31, 2026) |
 | Offline demo works | `cd agent && node bin/held.js demo`: seal, early refusal, and release on a fixed clock with no network |
 | Demo video | 40 s, 1920x1080, shows the live dashboard and a real Gmail delivery. Link at the top of this file |
 
@@ -126,19 +135,25 @@ No npm install is needed. The agent needs Node.js 22 or later.
 - `dashboard.html`, `dashboard.css`: owner dashboard markup and styles.
 - `dashboard.js`, `dashboard-view.js`, `dashboard-memory.js`: dashboard client
   logic for sign-in, capsules, memories, and polling.
+- `demo.html`, `demo.css`, `demo.js`: public judge demo page and its browser
+  logic for the seeded sandbox, early-open check, memory ask, capsule create,
+  and optional email delivery.
 - `assets/hero-scene.svg`: hero illustration (hand-drawn ink style).
 - `assets/mode-*.svg`: art for the three modes.
 - `assets/favicon.svg`: site icon.
-- `assets/screenshots/`: README screenshots of the landing page, capsule demo,
-  and owner dashboard, captured from the live Sprite on December 31, 2026. The
-  owner email is blurred.
+- `assets/screenshots/`: README screenshots of the landing page, judge demo,
+  capsule demo, and owner dashboard, captured from the live Sprite on December
+  31, 2026. The owner email is blurred.
 - `agent/`: the Node.js agent, web server, and tests. See `agent/README.md` for
   the file map, environment variables, and Sprite setup commands.
 
 ## Honest limits
 
-- The dashboard is owner-only. There is no public sign-up and no judge login.
-  The public live URL is the landing page and its offline capsule demo.
+- The owner dashboard is password-only. There is no public sign-up for it.
+  Judges use the public `/demo` sandbox instead. It keeps separate in-memory
+  sample data, resets after 2 hours or a server restart, and limits optional
+  demo emails to 3 per hour per visitor.
+- Demo memory search uses seeded records. The owner dashboard uses Pinecone.
 - Release is not instant. The cron runs every 5 minutes when the Sprite sleeps.
   The 10-second timer runs only while the web server is awake.
 - Memory answers come only from stored records through Pinecone search. There
