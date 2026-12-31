@@ -17,23 +17,16 @@ agent cannot be talked past a date.
 
 ## Hack-mas 2026 tracks
 
-Hack-mas runs from December 26, 2026 to January 1, 2027. Every entry must be a
-personal agent that runs on a Fly Sprite and uses at least one Sprites
-connector. Held runs on Sprite `held` and uses four connectors.
+Built for Fly.io Hack-mas 2026 (December 26, 2026 to January 1, 2027). Held
+runs on Sprite `held` with these Sprites connectors:
 
-Tracks and prizes Held is built for (prizes from https://fly.io/hackmas,
-checked December 31, 2026):
-
-| Track or prize | Requirement | How Held qualifies |
-| - | - | - |
-| Grand Prize ($2,500) and Second Place ($1,500) | Best agent on a Sprite using at least one connector | Full product on one Sprite: landing page, owner dashboard, CLI, release loop, and four connectors |
-| Box partner prize ($1,500) | Agent uses the Box connector | Capsule attachments and settle proof files live in Box. Release downloads them from Box and attaches them to the email |
-| Pinecone partner prize (Apple AirPods Pro 3) | Agent uses the Pinecone connector | `remember` indexes notes and files in a Pinecone document index. `ask` returns semantic matches from that index |
-| Deepgram partner prize (Deepgram Startup Program) | Agent uses the Deepgram connector | Audio notes are transcribed with Deepgram. `ask --voice` and the dashboard can reply with a Deepgram voice |
-| Ugliest Sweater Award ($1,000) | Most gloriously tacky interface, design, or concept | Hand-drawn SVG scene in periwinkle, navy, crimson, and cream, with an interactive paper capsule on the landing page |
-
-Held does not enter the WorkOS partner prize because it does not use the
-WorkOS connector.
+- **Box:** stores capsule attachments and settle proof files. Release downloads
+  them from Box and attaches them to the email.
+- **Pinecone:** `remember` indexes notes and files in a Pinecone document index.
+  `ask` returns semantic matches from that index.
+- **Deepgram:** transcribes audio notes into text. `ask --voice` and the
+  dashboard reply with a Deepgram voice.
+- **Resend:** sends release emails.
 
 ## How Held works
 
