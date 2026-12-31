@@ -24,8 +24,8 @@ runs on Sprite `held` with these Sprites connectors:
   them from Box and attaches them to the email.
 - **Pinecone:** `remember` indexes notes and files in a Pinecone document index.
   `ask` returns semantic matches from that index.
-- **Deepgram:** transcribes audio notes into text. `ask --voice` and the
-  dashboard reply with a Deepgram voice.
+- **Deepgram:** transcribes audio notes into text. `ask --voice` returns a
+  spoken copy of the answer.
 - **Resend:** sends release emails.
 
 ## How Held works
@@ -41,7 +41,7 @@ key to leak.
 | Box | Stores capsule attachments and settle proof files in folder `held` |
 | Resend | Sends the release email from `Held <held@blackrail.xyz>` |
 | Pinecone | Stores memory passages in index `held`, namespace `memories`, and answers search |
-| Deepgram | Transcribes audio notes (`nova-3`) and speaks answers (`aura-2-thalia-en`) |
+| Deepgram | Transcribes audio notes (`nova-3`) and speaks answers in the CLI with `ask --voice` (`aura-2-thalia-en`) |
 
 ### Three modes
 
@@ -49,9 +49,9 @@ key to leak.
   Box. On the date, the release check emails the letter and files through
   Resend.
 - **Remember.** You save text, a file, or an audio note. Text goes to Pinecone
-  and files go to Box. `ask` returns matching passages, optionally with a voice
-  reply. `forget` removes a passage from search; the Box file stays because the
-  Box connector has no delete.
+  and files go to Box. `ask` returns matching passages. `ask --voice` also
+  writes a spoken reply. `forget` removes a passage from search; the Box file
+  stays because the Box connector has no delete.
 - **Settle.** You give a date and a proof file. The file goes to Box. The
   capsule releases only when the date has passed and the proof file is present
   in Box. The proof file is sent with the letter.
