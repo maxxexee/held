@@ -4,6 +4,8 @@ Landing page and owner dashboard for "Held", a Hack-mas 2026 entry: a personal a
 
 Live: https://held-cajky.sprites.app and https://held-cajky.sprites.app/dashboard
 
+Demo video: https://github.com/maxxexee/held/releases/tag/demo-v1
+
 ## Run locally
 
 ```bash

@@ -180,8 +180,9 @@ held/agent/
 
 - Repo created at https://github.com/maxxexee/held and linked from the page.
   The Code links and Read the code button use the repo URL.
-- Demo video URL for the page link. The Watch the demo button currently scrolls
-  to the interactive demo section.
+- Demo video recorded and published at
+  https://github.com/maxxexee/held/releases/download/demo-v1/held-demo.mp4.
+  The Watch the demo button links to it.
 - Post the demo on X and tag @flydotio.
 - Done: `held-tick` automation now runs `node bin/held-tick.js`, and the web
   and site files are deployed.
